@@ -4,6 +4,40 @@ import type { BlogPost } from "@/types/content";
 // to its slug in app/blog/[slug]/page.tsx.
 export const posts: BlogPost[] = [
   {
+    slug: "yield-on-cost-vs-current-yield",
+    title: "Yield on Cost vs. Current Yield: Which Number Should You Trust?",
+    metaTitle: "Yield on Cost vs. Current Yield: Which Number to Trust",
+    metaDescription:
+      "Yield on cost divides dividends by what you paid; current yield divides by today's price. See how far apart they drift, and when to use each.",
+    summary:
+      "Why the same stock can show a 3.7% and a 5.4% yield, how far yield on cost and current yield drift apart, and when each number is actually useful.",
+    published: "2026-12-01",
+    updated: "2026-12-01",
+    readingMinutes: 6,
+    faqs: [
+      {
+        question: "What is the difference between yield on cost and current yield?",
+        answer:
+          "Current yield divides the annual dividend by today's share price. Yield on cost divides it by the price you originally paid. Current yield tells you what a new buyer would earn; yield on cost tells you what your original money is producing now.",
+      },
+      {
+        question: "Is a high yield on cost a good sign?",
+        answer:
+          "It shows your income has grown relative to what you paid, usually because of dividend growth and time. It does not mean the stock is a better buy today. For that, look at current yield, dividend growth and the payout ratio.",
+      },
+      {
+        question: "Which yield should I use to compare stocks?",
+        answer:
+          "Use current yield. Yield on cost depends on when each investor bought, so it describes your history rather than the stock itself.",
+      },
+      {
+        question: "How does the Dividend Calculator work out yield on cost?",
+        answer:
+          "It divides the final year's dividends by the total money you contributed, meaning your initial investment plus any additions. Reinvested dividends are not counted as contributions, so DRIP pushes the figure higher.",
+      },
+    ],
+  },
+  {
     slug: "how-much-dividend-income-does-100000-generate",
     title: "How Much Dividend Income Does $100,000 Generate?",
     metaTitle: "How Much Dividend Income Does $100,000 Generate?",
