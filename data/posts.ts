@@ -4,6 +4,50 @@ import type { BlogPost } from "@/types/content";
 // to its slug in app/blog/[slug]/page.tsx.
 export const posts: BlogPost[] = [
   {
+    slug: "how-much-do-you-need-to-retire-on-dividends",
+    title: "How Much Do You Need to Retire on Dividends?",
+    metaTitle: "How Much Do You Need to Retire on Dividends?",
+    metaDescription:
+      "$3,000 a month takes about $900,000 at a 4% yield. Size your income gap, then see how taxes, inflation and the 4% rule change your dividend target.",
+    summary:
+      "How to size your income gap, the portfolio needed for $2,000 to $5,000 a month, how taxes and inflation change the target, and how dividends compare with the 4% rule.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    readingMinutes: 10,
+    faqs: [
+      {
+        question: "How much do I need to retire on $50,000 a year in dividends?",
+        answer:
+          "About $1.25 million at a 4% yield, roughly $1.67 million at 3%, or $1 million at 5%, before taxes. If Social Security or a pension covers part of that $50,000, you only need dividends for the remaining gap.",
+      },
+      {
+        question: "Is $1 million enough to retire on dividends?",
+        answer:
+          "At a 4% yield, $1 million pays about $40,000 a year, or $3,333 a month, before taxes. Combined with Social Security, that is enough for many households. Whether it lasts depends on your spending and on the dividends growing at least as fast as inflation.",
+      },
+      {
+        question: "Can I retire on $500,000 in dividends?",
+        answer:
+          "At a 4% yield, $500,000 pays about $20,000 a year, or $1,667 a month. That rarely covers retirement alone, but it can close the gap for someone with solid Social Security or pension income and modest expenses.",
+      },
+      {
+        question: "Is living off dividends better than the 4% rule?",
+        answer:
+          "Neither is always better. Living on dividends avoids selling shares in a downturn, but dividends can be cut and a 3% yield needs a third more capital than the 4% rule. Many retirees spend dividends first and sell shares only to cover any shortfall.",
+      },
+      {
+        question: "What happens if my dividends are cut in retirement?",
+        answer:
+          "Your income falls until the payout recovers. A cash reserve of one to two years of expenses, diversification across sectors and the option to sell a few shares help you ride out cuts without changing your lifestyle.",
+      },
+      {
+        question: "Should I keep reinvesting dividends after I retire?",
+        answer:
+          "Reinvest any dividends you don't need to spend. Reinvesting a surplus in the early years builds extra income that helps protect against inflation and future cuts later in retirement.",
+      },
+    ],
+  },
+  {
     slug: "yield-on-cost-vs-current-yield",
     title: "Yield on Cost vs. Current Yield: Which Number Should You Trust?",
     metaTitle: "Yield on Cost vs. Current Yield: Which Number to Trust",

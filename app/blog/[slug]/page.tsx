@@ -8,6 +8,7 @@ import PageHeader from "@/components/PageHeader";
 import HundredThousandDividendIncome, {
   HundredThousandBottomLine,
 } from "@/components/blog/posts/HundredThousandDividendIncome";
+import RetireOnDividends, { RetireOnDividendsBottomLine } from "@/components/blog/posts/RetireOnDividends";
 import ThousandAMonthInDividends, { ThousandAMonthBottomLine } from "@/components/blog/posts/ThousandAMonthInDividends";
 import YieldOnCostVsCurrentYield, { YieldOnCostKeyTakeaways } from "@/components/blog/posts/YieldOnCostVsCurrentYield";
 import { formatPostDate, getPost, posts } from "@/data/posts";
@@ -18,6 +19,10 @@ type Props = { params: { slug: string } };
 
 // Body before the FAQs, and an optional closing section after them.
 const bodies: Record<string, { Body: ComponentType; After?: ComponentType }> = {
+  "how-much-do-you-need-to-retire-on-dividends": {
+    Body: RetireOnDividends,
+    After: RetireOnDividendsBottomLine,
+  },
   "how-much-dividend-income-does-100000-generate": {
     Body: HundredThousandDividendIncome,
     After: HundredThousandBottomLine,
