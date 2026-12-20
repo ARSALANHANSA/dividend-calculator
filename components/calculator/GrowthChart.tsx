@@ -1,14 +1,9 @@
 "use client";
 
-import { useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { YearRow } from "@/lib/dividend";
 import { formatCompactCurrency, formatCurrency } from "@/lib/format";
 
-const WIDTH = 720;
-const HEIGHT = 280;
-const PAD = { top: 16, right: 12, bottom: 30, left: 60 };
-const INNER_W = WIDTH - PAD.left - PAD.right;
-const INNER_H = HEIGHT - PAD.top - PAD.bottom;
 
 type View = "value" | "income";
 
@@ -52,7 +47,7 @@ function buildBars(rows: YearRow[], startingValue: number): Bar[] {
 function niceMax(value: number): number {
   if (value <= 0) return 1;
   const magnitude = 10 ** Math.floor(Math.log10(value));
-  const step = [1, 2, 2.5, 5, 10].find((s) => s * magnitude >= value) ?? 10;
+  const step = [1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10].find((s) => s * magnitude >= value) ?? 10;
   return step * magnitude;
 }
 
@@ -64,8 +59,25 @@ export default function GrowthChart({ rows, startingValue }: { rows: YearRow[]; 
   const [view, setView] = useState<View>("value");
   const [active, setActive] = useState<number | null>(null);
   const [announce, setAnnounce] = useState("");
+  // Draw at the real on-screen width so labels keep their size on phones
+  // instead of shrinking a wide drawing to fit.
+  const frame = useRef<HTMLDivElement>(null);
+  const [WIDTH, setWidth] = useState(720);
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(Math.round(entry.contentRect.width), 260)));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   if (rows.length === 0) return null;
+
+  const compact = WIDTH < 480;
+  const HEIGHT = compact ? 220 : 280;
+  const PAD = { top: 16, right: 8, bottom: 28, left: compact ? 44 : 60 };
+  const INNER_W = WIDTH - PAD.left - PAD.right;
+  const INNER_H = HEIGHT - PAD.top - PAD.bottom;
 
   const bars = buildBars(rows, startingValue);
   const n = bars.length;
@@ -77,7 +89,7 @@ export default function GrowthChart({ rows, startingValue }: { rows: YearRow[]; 
   const barW = Math.max(band * 0.68, 1.5);
   const x = (i: number) => PAD.left + i * band + (band - barW) / 2;
   const y = (v: number) => PAD.top + INNER_H - (Math.max(v, 0) / max) * INNER_H;
-  const labelStep = Math.ceil(n / 10);
+  const labelStep = Math.ceil(n / Math.max(Math.floor(INNER_W / 44), 2));
 
   const describe = (b: Bar) =>
     view === "value"
@@ -141,7 +153,7 @@ export default function GrowthChart({ rows, startingValue }: { rows: YearRow[]; 
         <p className="text-xs text-muted">Hover, tap, or use arrow keys</p>
       </div>
 
-      <div className="relative">
+      <div ref={frame} className="relative">
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           role="img"
