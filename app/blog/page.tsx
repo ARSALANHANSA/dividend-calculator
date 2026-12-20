@@ -33,7 +33,7 @@ export default function BlogIndexPage() {
                 <p className="text-xs text-muted">
                   <time dateTime={post.published}>{formatPostDate(post.published)}</time> · {post.readingMinutes} min read
                 </p>
-                <h2 className="mt-2 font-display text-xl font-medium text-ink group-hover:text-accent">{post.title}</h2>
+                <h2 className="mt-2 font-display text-xl font-semibold tracking-tight text-ink group-hover:text-accent">{post.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{post.summary}</p>
               </Link>
             </li>

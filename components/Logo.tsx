@@ -10,8 +10,8 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4A7D6C" />
-          <stop offset="1" stopColor="#2F5548" />
+          <stop offset="0" stopColor="#10B981" />
+          <stop offset="1" stopColor="#047857" />
         </linearGradient>
       </defs>
       <rect width="40" height="40" rx="10" fill={`url(#${gradientId})`} />
@@ -30,7 +30,7 @@ export default function Logo({ size = "md" }: { size?: "md" | "sm" }) {
   return (
     <Link href="/" className="group inline-flex items-center gap-2.5" aria-label={`${siteConfig.name} home`}>
       <LogoMark className={`${mark} shrink-0 transition-transform group-hover:-translate-y-0.5`} />
-      <span className={`font-display ${text} font-medium leading-none tracking-tight text-ink`}>
+      <span className={`font-display ${text} font-semibold leading-none tracking-tight text-ink`}>
         Dividend<span className="text-accent"> Calculator</span>
       </span>
     </Link>

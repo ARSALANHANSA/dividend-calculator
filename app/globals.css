@@ -4,21 +4,23 @@
 
 html {
   scroll-behavior: smooth;
+  /* Dark native controls: select menus, scrollbars, the cookie dialog. */
+  color-scheme: dark;
 }
 
 body {
-  background-color: #f8f7f4;
-  color: #22211f;
+  background-color: #0a1222;
+  color: #e7eef8;
 }
 
 ::selection {
-  background-color: #3d6b5c;
-  color: #ffffff;
+  background-color: #34d399;
+  color: #05261d;
 }
 
 /* Visible keyboard focus on every interactive element */
 :focus-visible {
-  outline: 2px solid #3d6b5c;
+  outline: 2px solid #34d399;
   outline-offset: 2px;
 }
 
@@ -28,21 +30,21 @@ body {
   }
 
   .card {
-    @apply rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(34,33,31,0.04)];
+    @apply rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.25)];
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors;
   }
   .btn-primary {
-    @apply btn bg-accent text-white hover:bg-accent-dark;
+    @apply btn bg-accent text-accent-ink hover:bg-accent-dark;
   }
   .btn-secondary {
-    @apply btn border border-line bg-surface text-ink hover:bg-paper;
+    @apply btn border border-line bg-raised text-ink hover:border-muted/50;
   }
 
   .field-input {
-    @apply w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-base tabular-nums text-ink
+    @apply w-full rounded-lg border border-line bg-raised px-3 py-2.5 text-base tabular-nums text-ink
       placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20;
   }
   .field-input[aria-invalid="true"] {
@@ -60,7 +62,7 @@ body {
     @apply max-w-prose text-[1.0625rem] leading-relaxed text-ink/90;
   }
   .prose-content :where(h2):not(:where(.not-prose *)) {
-    @apply mb-4 mt-12 font-display text-2xl font-medium text-ink sm:text-3xl;
+    @apply mb-4 mt-12 font-display text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem];
   }
   .prose-content :where(h3):not(:where(.not-prose *)) {
     @apply mb-3 mt-8 text-lg font-semibold text-ink;

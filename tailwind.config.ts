@@ -5,22 +5,33 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Warm-neutral palette with a single muted accent.
-        paper: "#F8F7F4",
-        surface: "#FFFFFF",
-        line: "#E4E1DA",
-        muted: "#6B6760",
-        ink: "#22211F",
+        // Dark navy palette with emerald highlights. Token names describe roles,
+        // so "ink" is the main text color and "paper" the page background.
+        paper: "#0A1222",
+        surface: "#101B2F",
+        raised: "#16233B",
+        line: "#22324D",
+        muted: "#93A3BB",
+        ink: "#E7EEF8",
         accent: {
-          DEFAULT: "#3D6B5C",
-          dark: "#2F5548",
-          soft: "#EEF3F0",
+          DEFAULT: "#34D399",
+          // Hover state for accent buttons: lighter on a dark background.
+          dark: "#6EE7B7",
+          soft: "#0F2E2A",
+          // Text on an accent background.
+          ink: "#05261D",
         },
-        danger: "#A1402F",
-        warn: "#8A5A12",
+        danger: "#F87171",
+        warn: "#FBBF24",
+        chart: {
+          principal: "#3B5B8C",
+          contributions: "#38BDF8",
+          dividends: "#34D399",
+          growth: "#A7F3D0",
+        },
       },
       fontFamily: {
-        display: ["var(--font-newsreader)", "Georgia", "serif"],
+        display: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
         sans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
       },
       maxWidth: {

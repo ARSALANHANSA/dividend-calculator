@@ -30,7 +30,7 @@ export default function GuidesIndexPage() {
                 href={`/dividend-guides/${guide.slug}`}
                 className="card group flex h-full flex-col p-6 transition-colors hover:border-accent/40"
               >
-                <h2 className="font-display text-xl font-medium text-ink group-hover:text-accent">{guide.title}</h2>
+                <h2 className="font-display text-xl font-semibold tracking-tight text-ink group-hover:text-accent">{guide.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{guide.summary}</p>
               </Link>
             </li>

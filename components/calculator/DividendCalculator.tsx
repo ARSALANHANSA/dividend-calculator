@@ -235,7 +235,7 @@ export default function DividendCalculator({ defaults }: Props) {
       </div>
 
       <section aria-labelledby="breakdown-heading">
-        <h2 id="breakdown-heading" className="mb-4 font-display text-2xl font-medium text-ink">Year-by-year breakdown</h2>
+        <h2 id="breakdown-heading" className="mb-4 font-display text-2xl font-semibold tracking-tight text-ink">Year-by-year breakdown</h2>
         <YearTable rows={projection.rows} showTax={projection.inputs.taxRate > 0} showCash={!projection.inputs.reinvestDividends} />
       </section>
     </div>

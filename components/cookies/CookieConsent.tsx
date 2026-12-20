@@ -61,7 +61,7 @@ export default function CookieConsent() {
       {showBanner && (
         <section
           aria-label="Cookie consent"
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface shadow-[0_-4px_16px_rgba(34,33,31,0.06)]"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface shadow-[0_-8px_24px_rgba(0,0,0,0.35)]"
         >
           <div className="container-page flex flex-col gap-4 py-4 lg:flex-row lg:items-center lg:justify-between">
             <p className="max-w-3xl text-sm leading-relaxed text-ink/85">
@@ -94,10 +94,10 @@ export default function CookieConsent() {
       <dialog
         ref={dialogRef}
         aria-labelledby="cookie-settings-title"
-        className="w-[min(36rem,calc(100%-2rem))] rounded-xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-ink/40"
+        className="w-[min(36rem,calc(100%-2rem))] rounded-xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-black/70"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 id="cookie-settings-title" className="font-display text-xl font-medium">
+          <h2 id="cookie-settings-title" className="font-display text-xl font-semibold tracking-tight">
             Cookie settings
           </h2>
           <button

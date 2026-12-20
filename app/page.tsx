@@ -199,7 +199,7 @@ export default function HomePage() {
         </div>
 
         <section className="mx-auto mt-16 max-w-4xl" aria-labelledby="guides-heading">
-          <h2 id="guides-heading" className="text-center font-display text-2xl font-medium text-ink sm:text-3xl">
+          <h2 id="guides-heading" className="text-center font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             Dividend guides
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-center text-muted">

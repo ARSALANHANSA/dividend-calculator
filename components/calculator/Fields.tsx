@@ -138,7 +138,7 @@ export function ModeToggle<T extends string>({
           <label
             key={o.value}
             className={`cursor-pointer rounded-md px-3 py-1.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${
-              value === o.value ? "bg-surface font-medium text-ink shadow-sm" : "text-muted hover:text-ink"
+              value === o.value ? "bg-accent font-semibold text-accent-ink shadow-sm" : "text-muted hover:text-ink"
             }`}
           >
             <input
