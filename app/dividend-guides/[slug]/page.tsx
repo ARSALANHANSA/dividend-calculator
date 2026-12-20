@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUp, Calculator } from "lucide-react";
+import DataTable from "@/components/blog/DataTable";
 import DividendCalculator from "@/components/calculator/DividendCalculator";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
@@ -135,6 +136,8 @@ export default function GuidePage({ params }: Props) {
                   ))}
                 </ul>
               )}
+              {section.table && <DataTable {...section.table} />}
+              {section.note && <p className="text-sm text-muted">{section.note}</p>}
             </section>
           ))}
 

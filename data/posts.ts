@@ -4,6 +4,45 @@ import type { BlogPost } from "@/types/content";
 // to its slug in app/blog/[slug]/page.tsx.
 export const posts: BlogPost[] = [
   {
+    slug: "cost-basis-for-drip-shares",
+    title: "Cost Basis for DRIP Shares: How to Track Reinvested Dividends",
+    metaTitle: "Cost Basis for DRIP Shares: How to Track Reinvested Dividends",
+    metaDescription:
+      "Reinvested dividends add to your cost basis. See how DRIP cost basis works, how brokers report it, which method to choose, and how to avoid paying tax twice.",
+    summary:
+      "How each reinvested dividend adds to your cost basis, how brokers report it, FIFO vs. average cost, short-term lots, and the DRIP wash sale trap.",
+    published: "2026-12-21",
+    updated: "2026-12-21",
+    readingMinutes: 8,
+    faqs: [
+      {
+        question: "Do reinvested dividends increase cost basis?",
+        answer:
+          "Yes. Each reinvested dividend is a purchase of new shares, so the amount reinvested is added to your cost basis. That's what prevents the same money from being taxed again when you sell.",
+      },
+      {
+        question: "How do I calculate cost basis for DRIP shares?",
+        answer:
+          "Add your original investment to every dividend that was reinvested, plus any fees. To find the basis of specific shares you sell, use the lots chosen by your cost basis method: FIFO, specific identification or average cost.",
+      },
+      {
+        question: "Does my broker track DRIP cost basis?",
+        answer:
+          "For covered securities, yes. Stock acquired through a qualifying dividend reinvestment plan in 2012 or later is generally covered, so your broker reports its basis on Form 1099-B. For older shares, or shares held directly with a company, you may need your own records.",
+      },
+      {
+        question: "Can I use average cost for DRIP shares?",
+        answer:
+          "Generally yes, for stock held in a qualifying dividend reinvestment plan, and for mutual fund shares. DRIP shares are averaged separately from shares of the same stock held outside the plan, and the method only applies while the shares stay in the plan.",
+      },
+      {
+        question: "Are reinvested dividends taxed?",
+        answer:
+          "Yes. In a taxable account, reinvested dividends are taxable in the year they're paid, exactly as if you'd received cash. They're reported on Form 1099-DIV.",
+      },
+    ],
+  },
+  {
     slug: "how-much-do-you-need-to-retire-on-dividends",
     title: "How Much Do You Need to Retire on Dividends?",
     metaTitle: "How Much Do You Need to Retire on Dividends?",

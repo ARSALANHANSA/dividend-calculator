@@ -23,6 +23,10 @@ export type GuideSection = {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  /** Rendered after the paragraphs and bullets. */
+  table?: { caption: string; headers: string[]; rows: string[][] };
+  /** Small print under the table. */
+  note?: string;
 };
 
 export type WorkedExample = {

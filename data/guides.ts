@@ -12,6 +12,10 @@ const SOURCES = {
   irsTopic404: { label: "IRS Topic No. 404, Dividends and Other Corporate Distributions", url: "https://www.irs.gov/taxtopics/tc404" },
   irsTopic409: { label: "IRS Topic No. 409, Capital Gains and Losses", url: "https://www.irs.gov/taxtopics/tc409" },
   irsTopic559: { label: "IRS Topic No. 559, Net Investment Income Tax", url: "https://www.irs.gov/taxtopics/tc559" },
+  irsRevProc202532: {
+    label: "IRS Revenue Procedure 2025-32 (2026 inflation adjustments, sections 4.01 and 4.03)",
+    url: "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+  },
   irs1099Div: { label: "IRS: About Form 1099-DIV, Dividends and Distributions", url: "https://www.irs.gov/forms-pubs/about-form-1099-div" },
   jpmJepq: {
     label: "J.P. Morgan Asset Management: JPMorgan Nasdaq Equity Premium Income ETF (JEPQ)",
@@ -407,13 +411,14 @@ export const guides: Guide[] = [
   {
     slug: "dividend-taxes",
     shortTitle: "Dividend Taxes",
-    title: "How Dividends Are Taxed in the US: Qualified vs. Ordinary Dividends",
-    metaTitle: "Dividend Tax Guide: Qualified vs. Ordinary Dividends (US)",
+    title: "Dividend Tax Rate 2026: How Dividends Are Taxed in the US",
+    metaTitle: "Dividend Tax Rate 2026: How Dividends Are Taxed in the US",
     metaDescription:
-      "A general overview of US dividend taxes: qualified vs. ordinary dividends, the holding period rule, Form 1099-DIV, reinvested dividends, and the net investment income tax.",
-    summary: "A general US overview of qualified vs. ordinary dividends, the holding period, Form 1099-DIV, and the NIIT.",
+      "Qualified dividends are taxed at 0%, 15% or 20% and ordinary dividends at 10% to 37%. See the 2026 income limits, the holding period rule and Form 1099-DIV.",
+    summary:
+      "The 2026 dividend tax rates and income limits, qualified vs. ordinary dividends, the holding period, Form 1099-DIV, and the 3.8% NIIT.",
     definition:
-      "In the US, most dividends received in a taxable account are taxable income in the year they are paid. Dividends that meet IRS requirements are \"qualified\" and taxed at lower long-term capital gain rates; the rest are \"ordinary\" (non-qualified) and taxed at regular income tax rates.",
+      "Yes, dividends are taxable in the US. In a taxable account, qualified dividends are taxed at 0%, 15% or 20% depending on your taxable income; for 2026, the 0% rate applies up to $49,450 for single filers and $98,900 for married couples filing jointly. Ordinary (non-qualified) dividends are taxed at your regular income tax rate, from 10% to 37%. Higher earners may also owe a 3.8% net investment income tax.",
     formula: [
       { label: "Tax on dividends (simplified)", expression: "Dividend tax ≈ Qualified dividends × Qualified rate + Ordinary dividends × Ordinary rate" },
       { label: "After-tax income", expression: "Net dividend = Gross dividend × (1 − Effective tax rate)" },
@@ -423,6 +428,36 @@ export const guides: Guide[] = [
         heading: "Important: this is general information",
         paragraphs: [
           "Tax rules change, rates and income thresholds are adjusted regularly, and your situation depends on your income, filing status, account type, and state. This page is a general educational overview, not tax advice. Check current IRS guidance and consult a qualified tax professional before making decisions.",
+        ],
+      },
+      {
+        heading: "2026 qualified dividend tax rates",
+        paragraphs: [
+          "Qualified dividends are taxed at the same 0%, 15% and 20% rates as long-term capital gains. Which rate applies depends on your filing status and your total taxable income, meaning income after deductions, including the dividends themselves. These are the 2026 income limits published by the IRS:",
+        ],
+        table: {
+          caption: "2026 qualified dividend tax rates by filing status and taxable income",
+          headers: ["Filing status", "0% rate", "15% rate", "20% rate"],
+          rows: [
+            ["Single", "Up to $49,450", "$49,451 to $545,500", "Over $545,500"],
+            ["Married filing jointly", "Up to $98,900", "$98,901 to $613,700", "Over $613,700"],
+            ["Head of household", "Up to $66,200", "$66,201 to $579,600", "Over $579,600"],
+            ["Married filing separately", "Up to $49,450", "$49,451 to $306,850", "Over $306,850"],
+          ],
+        },
+        note: "Source: IRS Revenue Procedure 2025-32, section 4.03, for tax years beginning in 2026 (returns filed in 2027).",
+      },
+      {
+        heading: "How the brackets work in practice",
+        paragraphs: [
+          "Qualified dividends are stacked on top of your other taxable income, such as wages. Only the part of your qualified dividends that falls inside each band is taxed at that band's rate. A single filer with $40,000 of other taxable income and $15,000 of qualified dividends has $55,000 of taxable income in total: the first $9,450 of the dividends falls under the $49,450 limit and is taxed at 0%, and the remaining $5,550 is taxed at 15%.",
+          "Ordinary dividends don't get these rates. They are added to your other income and taxed at your regular federal rates, which for 2026 run from 10% to 37%.",
+        ],
+      },
+      {
+        heading: "Dividend tax rates in earlier years",
+        paragraphs: [
+          "The 0%, 15% and 20% rates for qualified dividends were the same in 2022, 2023, 2024 and 2025. Only the income limits change each year with inflation. For the limits that applied to an earlier tax year, check IRS Topic No. 409 or the Form 1040 instructions for that year.",
         ],
       },
       {
@@ -485,6 +520,21 @@ export const guides: Guide[] = [
     ],
     faqs: [
       {
+        question: "What tax rate are dividends taxed at?",
+        answer:
+          "Qualified dividends are taxed at 0%, 15% or 20%, depending on your taxable income and filing status. Ordinary dividends are taxed at your regular income tax rate, from 10% to 37% in 2026. Higher earners may also pay the 3.8% net investment income tax.",
+      },
+      {
+        question: "Do you pay taxes on dividends?",
+        answer:
+          "Yes, in a taxable account dividends are taxable in the year they're paid, even if you reinvest them. Some investors owe 0% because their taxable income falls under the 0% limit for qualified dividends. Dividends inside an IRA, Roth IRA or 401(k) aren't taxed when paid.",
+      },
+      {
+        question: "Are dividends taxed as income?",
+        answer:
+          "Ordinary dividends are taxed like regular income. Qualified dividends are also reported as income, but they're taxed at the lower long-term capital gains rates instead of your regular rates.",
+      },
+      {
         question: "What tax rate should I enter in the calculator?",
         answer:
           "Use an approximate combined rate you'd expect to pay on dividends, such as your qualified dividend rate plus any state tax, or 0% for a tax-advantaged account. For a precise figure, ask a tax professional.",
@@ -499,20 +549,21 @@ export const guides: Guide[] = [
       },
     ],
     related: ["ex-dividend-date", "dividend-reinvestment-drip", "dividend-yield"],
-    sources: [SOURCES.irsTopic404, SOURCES.irsPub550, SOURCES.irs1099Div, SOURCES.irsTopic559, SOURCES.irsTopic409],
+    sources: [SOURCES.irsRevProc202532, SOURCES.irsTopic404, SOURCES.irsPub550, SOURCES.irs1099Div, SOURCES.irsTopic559, SOURCES.irsTopic409],
   },
   {
     slug: "payout-ratio",
     shortTitle: "Payout Ratio",
-    title: "Dividend Payout Ratio: How Much of Earnings a Company Pays Out",
-    metaTitle: "Dividend Payout Ratio: Formula, Examples, and Limits",
+    title: "Dividend Payout Ratio: Formula, Meaning, and How to Calculate It",
+    metaTitle: "Payout Ratio Formula: How to Calculate Dividend Payout Ratio",
     metaDescription:
-      "Learn how to calculate the dividend payout ratio from earnings or free cash flow, what it suggests about dividend sustainability, and how it relates to growth.",
-    summary: "The share of earnings paid as dividends, what it suggests about room for growth, and why it varies by industry.",
+      "Payout ratio = dividends per share ÷ earnings per share × 100. Learn what the dividend payout ratio means, how to calculate it, and what a high ratio signals.",
+    summary: "The payout ratio formula, a step-by-step calculation, what the number means, and why it varies by industry.",
     definition:
-      "The payout ratio is the percentage of a company's earnings paid to shareholders as dividends. A company that earns $4.00 per share and pays $2.40 per share in dividends has a 60% payout ratio.",
+      "The dividend payout ratio is the percentage of a company's earnings paid to shareholders as dividends. The formula is: payout ratio = dividends per share ÷ earnings per share × 100. A company that earns $4.00 per share and pays $2.40 per share in dividends has a 60% payout ratio, meaning it pays out 60% of its profit and keeps 40%.",
     formula: [
-      { label: "Earnings payout ratio", expression: "Payout ratio (%) = Dividends per share ÷ Earnings per share × 100" },
+      { label: "Payout ratio formula (per share)", expression: "Payout ratio (%) = Dividends per share ÷ Earnings per share × 100" },
+      { label: "Payout ratio formula (company totals)", expression: "Payout ratio (%) = Total dividends paid ÷ Net income × 100" },
       { label: "Cash flow payout ratio", expression: "Cash payout ratio (%) = Dividends paid ÷ Free cash flow × 100" },
       {
         label: "Sustainable growth estimate",
@@ -521,6 +572,25 @@ export const guides: Guide[] = [
       },
     ],
     sections: [
+      {
+        heading: "How to calculate the dividend payout ratio",
+        bullets: [
+          "Find the annual dividend per share. Add up the last four quarterly dividends, or use the indicated annual dividend shown by your brokerage.",
+          "Find earnings per share (EPS) for the same 12 months. Use the trailing 12-month EPS from the company's financial statements or a financial website.",
+          "Divide the dividend by EPS and multiply by 100. $2.40 ÷ $4.00 × 100 = 60%.",
+          "Optionally, repeat the calculation with free cash flow per share instead of EPS for a second view of how well the dividend is covered.",
+        ],
+      },
+      {
+        heading: "What the payout ratio means",
+        bullets: [
+          "0%: the company pays no dividend and keeps all its earnings.",
+          "Below 100%: the dividend is covered by earnings, and the rest is retained. The lower the ratio, the larger the cushion if profits dip.",
+          "Close to 100%: almost all profit is paid out, which leaves little room to raise the dividend or absorb a bad year.",
+          "Over 100%: the company is paying more than it earned in that period, funded from cash reserves, borrowing or asset sales. That can't continue indefinitely.",
+          "Negative or not shown: the company had a loss, so the ratio isn't meaningful.",
+        ],
+      },
       {
         heading: "Why the payout ratio matters for income",
         paragraphs: [
@@ -580,6 +650,21 @@ export const guides: Guide[] = [
     ],
     faqs: [
       {
+        question: "What is the payout ratio formula?",
+        answer:
+          "Payout ratio = dividends per share ÷ earnings per share × 100. Using company totals gives the same result: total dividends paid ÷ net income × 100.",
+      },
+      {
+        question: "What does a 50% payout ratio mean?",
+        answer:
+          "The company pays half of its earnings to shareholders as dividends and keeps the other half to reinvest, pay down debt or buy back shares.",
+      },
+      {
+        question: "What is a good dividend payout ratio?",
+        answer:
+          "There's no single right number, because it depends on the industry and how mature the business is. A ratio comfortably below 100% leaves room to keep paying and raising the dividend. Compare a company with its own history and with similar businesses.",
+      },
+      {
         question: "Where do I find a company's payout ratio?",
         answer: "Many financial websites show it, or you can calculate it from the dividends per share and earnings per share in the company's annual report.",
       },
@@ -594,13 +679,13 @@ export const guides: Guide[] = [
   {
     slug: "ex-dividend-date",
     shortTitle: "Ex-Dividend Date",
-    title: "Ex-Dividend Date: Who Gets the Dividend and When",
-    metaTitle: "Ex-Dividend Date Explained: Record Date and Payment Date",
+    title: "Ex-Dividend Date: What It Is and When You Must Buy",
+    metaTitle: "What Is the Ex-Dividend Date? When You Must Buy to Get Paid",
     metaDescription:
-      "Understand the declaration, ex-dividend, record, and payment dates, when you must buy to receive a dividend, and why share prices often drop on the ex-date.",
-    summary: "The four dividend dates, when you must own shares to be paid, and why the price usually adjusts on the ex-date.",
+      "The ex-dividend date is the first day a stock trades without its next dividend. Buy before it to get paid. Learn how it's set and how to find it.",
+    summary: "When the ex-dividend date is, how to find it, the four dividend dates, and why the price usually adjusts on the ex-date.",
     definition:
-      "The ex-dividend date is the first day a stock trades without the right to its next dividend. If you buy on or after the ex-dividend date, the seller receives that dividend. If you buy before it, you do.",
+      "The ex-dividend date (ex-date) is the first trading day a stock trades without the right to its next dividend. To receive the dividend, you must buy the shares before the ex-dividend date, at the latest on the previous trading day. If you buy on or after the ex-date, the seller gets the dividend. For most US stocks, the ex-dividend date falls on the same day as the record date.",
     sections: [
       {
         heading: "The four dividend dates",
@@ -616,6 +701,15 @@ export const guides: Guide[] = [
         paragraphs: [
           "According to the SEC's Investor.gov, the ex-dividend date for stocks is usually set on the record date, or one business day before it if the record date is not a business day. This reflects the current one-business-day settlement cycle for most stock trades.",
           "There is an exception for very large dividends. When a dividend equals 25% or more of the stock's value, special rules apply and the ex-dividend date is set differently.",
+        ],
+      },
+      {
+        heading: "How to find a stock's ex-dividend date",
+        bullets: [
+          "The company's dividend announcement: when the board declares a dividend, the press release on its investor relations website usually lists the record date and payment date, and often the ex-dividend date.",
+          "Your brokerage: the quote or dividend page for a stock or fund typically shows the next ex-dividend date and amount once it's announced.",
+          "Fund providers: ETF and mutual fund sponsors publish distribution calendars with ex-dates, record dates and payment dates.",
+          "Before the dividend is declared, any future date you see is only an estimate based on the past schedule.",
         ],
       },
       {
@@ -670,6 +764,16 @@ export const guides: Guide[] = [
       },
     ],
     faqs: [
+      {
+        question: "When is the ex-dividend date?",
+        answer:
+          "Each company sets it for each dividend. For most US stocks, it's the same day as the record date, or the business day before if the record date isn't a business day. Check the company's dividend announcement or your brokerage for the exact date.",
+      },
+      {
+        question: "What is the ex-date?",
+        answer:
+          "The ex-date is short for ex-dividend date: the first day the stock trades without its upcoming dividend. Buyers from that day on don't receive it.",
+      },
       {
         question: "If I buy on the ex-dividend date, do I get the dividend?",
         answer: "No. The seller receives it. You must buy before the ex-dividend date.",

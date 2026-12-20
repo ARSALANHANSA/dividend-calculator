@@ -5,6 +5,7 @@ import { Calculator } from "lucide-react";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import PageHeader from "@/components/PageHeader";
+import DripCostBasis, { DripCostBasisBottomLine } from "@/components/blog/posts/DripCostBasis";
 import HundredThousandDividendIncome, {
   HundredThousandBottomLine,
 } from "@/components/blog/posts/HundredThousandDividendIncome";
@@ -19,6 +20,10 @@ type Props = { params: { slug: string } };
 
 // Body before the FAQs, and an optional closing section after them.
 const bodies: Record<string, { Body: ComponentType; After?: ComponentType }> = {
+  "cost-basis-for-drip-shares": {
+    Body: DripCostBasis,
+    After: DripCostBasisBottomLine,
+  },
   "how-much-do-you-need-to-retire-on-dividends": {
     Body: RetireOnDividends,
     After: RetireOnDividendsBottomLine,
