@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import CookieConsent from "@/components/cookies/CookieConsent";
@@ -7,19 +7,25 @@ import JsonLd from "@/components/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-// next/font self-hosts these files at build time; no request goes to Google at runtime.
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["500", "700"],
+// Font files live in app/fonts (latin subset from Fontsource, SIL Open Font License), so
+// builds never download from Google Fonts. A failed Google fetch once broke a Vercel build.
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/newsreader-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-newsreader",
   display: "swap",
-  // Next 14 has no fallback metrics for Newsreader; the CSS stack falls back to Georgia.
+  // No fallback metrics for Newsreader; the CSS stack falls back to Georgia.
   adjustFontFallback: false,
 });
 
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const plexSans = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/ibm-plex-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-plex-sans",
   display: "swap",
 });
