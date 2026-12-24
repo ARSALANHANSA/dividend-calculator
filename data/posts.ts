@@ -4,6 +4,44 @@ import type { BlogPost } from "@/types/content";
 // to its slug in app/blog/[slug]/page.tsx.
 export const posts: BlogPost[] = [
   {
+    slug: "how-many-shares-for-dividends-to-buy-one-free-share",
+    title: "How Many Shares Do You Need for Dividends to Buy One Free Share?",
+    metaTitle: "How Many Shares for Dividends to Buy One Free Share?",
+    metaDescription:
+      "Divide the share price by the dividend per payment. At a 4% yield paid quarterly you need 100 shares. See tables by yield, payout frequency and price.",
+    summary:
+      "The formula for your first dividend milestone, tables by yield and payout frequency, the money it takes, and why the share isn't completely free.",
+    published: "2026-12-24",
+    updated: "2026-12-24",
+    readingMinutes: 7,
+    faqs: [
+      {
+        question: "How many shares do I need to get one free share every month?",
+        answer:
+          "For a monthly payer, divide 12 by the yield. At 4%, that is 300 shares. A quarterly payer with the same yield also needs 300 shares, but you would receive about three shares each quarter.",
+      },
+      {
+        question: "Does a higher share price mean I need more shares?",
+        answer: "Not if the yield is the same. You need the same number of shares, but they cost more in total.",
+      },
+      {
+        question: "How long does it take to reach one free share per payment?",
+        answer:
+          "It depends on how much you invest. If you need 100 shares at $50 each and invest $250 a month, you buy five shares a month and get there in about 20 months. Reinvested dividends can shorten that slightly.",
+      },
+      {
+        question: "Should I choose stocks with the lowest number?",
+        answer:
+          "No. A low number usually just means a high yield or less frequent payments. It tells you nothing about whether the dividend is safe or likely to grow.",
+      },
+      {
+        question: "Should I stop investing once I reach the number?",
+        answer:
+          "You don't have to. It's a milestone, not a finish line. Continuing to invest usually builds income much faster than reinvested dividends alone.",
+      },
+    ],
+  },
+  {
     slug: "cost-basis-for-drip-shares",
     title: "Cost Basis for DRIP Shares: How to Track Reinvested Dividends",
     metaTitle: "Cost Basis for DRIP Shares: How to Track Reinvested Dividends",
