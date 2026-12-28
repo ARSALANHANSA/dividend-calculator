@@ -14,6 +14,7 @@ export const siteConfig = {
   author: {
     name: "Arsalan Hansa",
     path: "/about#author",
+    description: "Content creator and builder of free online tools",
     linkedIn: "https://www.linkedin.com/in/arsalan-hansa-79a4a1261",
   },
   // Public contact address shown on the contact and legal pages. Set to null

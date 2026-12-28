@@ -72,6 +72,7 @@ export const authorJsonLd = {
   "@type": "Person",
   name: siteConfig.author.name,
   url: absoluteUrl(siteConfig.author.path),
+  description: siteConfig.author.description,
   sameAs: [siteConfig.author.linkedIn],
 };
 
