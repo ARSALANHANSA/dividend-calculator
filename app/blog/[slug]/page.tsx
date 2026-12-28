@@ -11,6 +11,7 @@ import HundredThousandDividendIncome, {
 } from "@/components/blog/posts/HundredThousandDividendIncome";
 import RetireOnDividends, { RetireOnDividendsBottomLine } from "@/components/blog/posts/RetireOnDividends";
 import SharesForOneFreeShare, { SharesForOneFreeShareBottomLine } from "@/components/blog/posts/SharesForOneFreeShare";
+import TaxFreeDividendIncome, { TaxFreeDividendIncomeBottomLine } from "@/components/blog/posts/TaxFreeDividendIncome";
 import ThousandAMonthInDividends, { ThousandAMonthBottomLine } from "@/components/blog/posts/ThousandAMonthInDividends";
 import YieldOnCostVsCurrentYield, { YieldOnCostKeyTakeaways } from "@/components/blog/posts/YieldOnCostVsCurrentYield";
 import { formatPostDate, getPost, posts } from "@/data/posts";
@@ -21,6 +22,10 @@ type Props = { params: { slug: string } };
 
 // Body before the FAQs, and an optional closing section after them.
 const bodies: Record<string, { Body: ComponentType; After?: ComponentType }> = {
+  "how-much-dividend-income-is-tax-free": {
+    Body: TaxFreeDividendIncome,
+    After: TaxFreeDividendIncomeBottomLine,
+  },
   "how-many-shares-for-dividends-to-buy-one-free-share": {
     Body: SharesForOneFreeShare,
     After: SharesForOneFreeShareBottomLine,

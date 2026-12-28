@@ -488,6 +488,7 @@ export const guides: Guide[] = [
         heading: "2027 qualified dividend tax rates",
         paragraphs: [
           "The rates stay at 0%, 15% and 20% for 2027, and the income limits rise with inflation. They apply to dividends paid during 2027, which you report on the return you file in 2028.",
+          "The limits apply after deductions, so the amount you can receive tax-free is higher. See [how much dividend income is tax-free in 2027](/blog/how-much-dividend-income-is-tax-free).",
         ],
         table: {
           caption: "2027 qualified dividend tax rates by filing status and taxable income",

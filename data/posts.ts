@@ -4,6 +4,39 @@ import type { BlogPost } from "@/types/content";
 // to its slug in app/blog/[slug]/page.tsx.
 export const posts: BlogPost[] = [
   {
+    slug: "how-much-dividend-income-is-tax-free",
+    title: "How Much Dividend Income Is Tax-Free in 2027?",
+    metaTitle: "How Much Dividend Income Is Tax-Free in 2027?",
+    metaDescription:
+      "Up to $67,650 (single) or $135,300 (married filing jointly) of qualified dividends can be free of federal tax in 2027. See how wages and age change it.",
+    summary:
+      "The formula for your tax-free dividend room in 2027, what's left after wages, how the limits change at 65, and what a 0% federal rate doesn't cover.",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+    readingMinutes: 6,
+    faqs: [
+      {
+        question: "Do I have to report dividends taxed at 0%?",
+        answer: "Yes. If you file a return, report all taxable dividends, even when the tax on them is $0.",
+      },
+      {
+        question: "Are reinvested dividends tax-free?",
+        answer:
+          "No. In a taxable account, reinvested dividends are taxed like cash dividends. They can still fall under the 0% rate, and they add to your cost basis.",
+      },
+      {
+        question: "Do capital gains use the same 0% room?",
+        answer:
+          "Yes. Long-term capital gains and qualified dividends share the same limit, so a large stock sale can push your dividends into the 15% rate.",
+      },
+      {
+        question: "Do Roth IRA dividends count toward the limit?",
+        answer:
+          "No. Dividends earned inside a Roth IRA do not appear in your taxable income, and qualified withdrawals are tax-free.",
+      },
+    ],
+  },
+  {
     slug: "how-many-shares-for-dividends-to-buy-one-free-share",
     title: "How Many Shares Do You Need for Dividends to Buy One Free Share?",
     metaTitle: "How Many Shares for Dividends to Buy One Free Share?",
