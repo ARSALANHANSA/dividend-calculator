@@ -73,7 +73,6 @@ export const authorJsonLd = {
   name: siteConfig.author.name,
   url: absoluteUrl(siteConfig.author.path),
   description: siteConfig.author.description,
-  sameAs: [siteConfig.author.linkedIn],
 };
 
 export const publisherJsonLd = {

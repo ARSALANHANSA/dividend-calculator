@@ -34,11 +34,7 @@ export default function AboutPage() {
         created the site to make dividend math simple, and publishes its calculators, guides and blog posts.
       </p>
       <p>
-        You can reach Arsalan through the <Link href="/contact">contact page</Link> or on{" "}
-        <a href={siteConfig.author.linkedIn} rel="me noopener" target="_blank">
-          LinkedIn
-        </a>
-        .
+        You can reach Arsalan through the <Link href="/contact">contact page</Link>.
       </p>
 
       <h2>How the calculator works</h2>
