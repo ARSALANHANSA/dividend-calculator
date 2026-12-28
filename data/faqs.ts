@@ -77,7 +77,7 @@ export const siteFaqs: Faq[] = [
   {
     question: "Who writes the guides?",
     answer:
-      "The guides are written and maintained by the Dividend Calculator site team. They are reviewed against official sources such as SEC Investor.gov and IRS publications, which are linked at the bottom of each guide. See the About page for details.",
+      "The guides are published and maintained by Arsalan Hansa, who runs this site. They are reviewed against official sources such as SEC Investor.gov and IRS publications, which are linked at the bottom of each guide. See the About page for details.",
   },
   {
     question: "I found an error. How do I report it?",

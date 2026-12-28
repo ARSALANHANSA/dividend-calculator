@@ -14,8 +14,8 @@ import SharesForOneFreeShare, { SharesForOneFreeShareBottomLine } from "@/compon
 import ThousandAMonthInDividends, { ThousandAMonthBottomLine } from "@/components/blog/posts/ThousandAMonthInDividends";
 import YieldOnCostVsCurrentYield, { YieldOnCostKeyTakeaways } from "@/components/blog/posts/YieldOnCostVsCurrentYield";
 import { formatPostDate, getPost, posts } from "@/data/posts";
-import { buildMetadata, publisherJsonLd } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/site-config";
+import { authorJsonLd, buildMetadata, publisherJsonLd } from "@/lib/seo";
+import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
 type Props = { params: { slug: string } };
 
@@ -83,7 +83,7 @@ export default function BlogPostPage({ params }: Props) {
     datePublished: post.published,
     dateModified: post.updated,
     inLanguage: "en-US",
-    author: publisherJsonLd,
+    author: authorJsonLd,
     publisher: publisherJsonLd,
   };
   const faqJsonLd = {
@@ -110,6 +110,7 @@ export default function BlogPostPage({ params }: Props) {
         ]}
         meta={
           <>
+            By <Link href={siteConfig.author.path} className="link">{siteConfig.author.name}</Link> · {" "}
             <time dateTime={post.published}>{formatPostDate(post.published)}</time>
             {post.updated !== post.published && (
               <>

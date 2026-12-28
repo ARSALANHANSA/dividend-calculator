@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ContentPage from "@/components/ContentPage";
 import { buildMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata = buildMetadata({
   title: "About Us",
@@ -27,6 +28,12 @@ export default function AboutPage() {
         before making their own decisions or talking to a professional.
       </p>
 
+      <h2 id="author">Who runs this site</h2>
+      <p>
+        Dividend Calculator is run by {siteConfig.author.name}, who publishes the calculators, guides and blog posts. You
+        can reach {siteConfig.author.name} through the <Link href="/contact">contact page</Link>.
+      </p>
+
       <h2>How the calculator works</h2>
       <p>
         The calculator simulates each month of the period you choose. It pays dividends on the months that match the
@@ -41,7 +48,7 @@ export default function AboutPage() {
 
       <h2>How the guides are written</h2>
       <p>
-        The guides are written and maintained by the Dividend Calculator site team. Factual and tax statements are checked
+        The guides are published and maintained by {siteConfig.author.name}. Factual and tax statements are checked
         against official sources, mainly the SEC&apos;s Investor.gov and IRS publications, and those sources are linked
         on each guide. Worked examples are hypothetical and use round numbers so you can follow the arithmetic.
       </p>

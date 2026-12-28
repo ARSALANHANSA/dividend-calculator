@@ -68,6 +68,12 @@ export function breadcrumbJsonLd(crumbs: Crumb[]) {
   };
 }
 
+export const authorJsonLd = {
+  "@type": "Person",
+  name: siteConfig.author.name,
+  url: absoluteUrl(siteConfig.author.path),
+};
+
 export const publisherJsonLd = {
   "@type": "Organization",
   name: siteConfig.name,

@@ -9,7 +9,7 @@ import InlineText from "@/components/InlineText";
 import JsonLd from "@/components/JsonLd";
 import PageHeader from "@/components/PageHeader";
 import { getGuide, guides } from "@/data/guides";
-import { buildMetadata, publisherJsonLd } from "@/lib/seo";
+import { authorJsonLd, buildMetadata, publisherJsonLd } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
 type Props = { params: { slug: string } };
@@ -54,7 +54,7 @@ export default function GuidePage({ params }: Props) {
     mainEntityOfPage: absoluteUrl(path),
     dateModified: siteConfig.guidesReviewed,
     inLanguage: "en-US",
-    author: publisherJsonLd,
+    author: authorJsonLd,
     publisher: publisherJsonLd,
   };
 
@@ -85,7 +85,12 @@ export default function GuidePage({ params }: Props) {
           { name: "Dividend Guides", path: "/dividend-guides" },
           { name: guide.shortTitle, path },
         ]}
-        meta={<>Last reviewed {reviewed} · General education, not financial or tax advice</>}
+        meta={
+          <>
+            By <Link href={siteConfig.author.path} className="link">{siteConfig.author.name}</Link> · Last reviewed {reviewed} ·
+            General education, not financial or tax advice
+          </>
+        }
       />
 
       {guide.calculator && (
