@@ -11,7 +11,11 @@ export const siteConfig = {
   description:
     "Free dividend calculator for estimating dividend income, DRIP reinvestment growth, and yield on cost. Runs entirely in your browser.",
   // Shown as the byline on guides and posts, and on the About page.
-  author: { name: "Arsalan Hansa", path: "/about#author" },
+  author: {
+    name: "Arsalan Hansa",
+    path: "/about#author",
+    linkedIn: "https://www.linkedin.com/in/arsalan-hansa-79a4a1261",
+  },
   // Public contact address shown on the contact and legal pages. Set to null
   // to hide it; the contact page then says no address has been published.
   contactEmail: "arsalooa@gmail.com" as string | null,

@@ -31,7 +31,11 @@ export default function AboutPage() {
       <h2 id="author">Who runs this site</h2>
       <p>
         Dividend Calculator is run by {siteConfig.author.name}, who publishes the calculators, guides and blog posts. You
-        can reach {siteConfig.author.name} through the <Link href="/contact">contact page</Link>.
+        can reach {siteConfig.author.name} through the <Link href="/contact">contact page</Link> or on{" "}
+        <a href={siteConfig.author.linkedIn} rel="me noopener" target="_blank">
+          LinkedIn
+        </a>
+        .
       </p>
 
       <h2>How the calculator works</h2>
