@@ -1,5 +1,8 @@
 import type { CalculatorFormValues } from "@/lib/validation";
 
+/** Small calculators available on guide pages. */
+export type QuickCalculatorKind = "yield" | "payout-ratio" | "growth" | "qualified-tax";
+
 export type Faq = { question: string; answer: string };
 
 export type Source = { label: string; url: string };
@@ -21,6 +24,7 @@ export type BlogPost = {
 
 export type GuideSection = {
   heading: string;
+  /** Paragraphs and bullets may contain internal links written as [label](/path). */
   paragraphs?: string[];
   bullets?: string[];
   /** Rendered after the paragraphs and bullets. */
@@ -54,6 +58,8 @@ export type Guide = {
   faqs: Faq[];
   related: string[];
   sources: Source[];
+  /** Shows a small single-purpose calculator after the definition. */
+  quickCalculator?: { heading: string; kind: QuickCalculatorKind };
   /** Shows the calculator at the top of the page, preset for this topic. */
   calculator?: {
     heading: string;

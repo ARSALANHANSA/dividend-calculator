@@ -232,6 +232,14 @@ export default function HomePage() {
             <Link href="/blog/how-much-to-invest-for-1000-a-month-in-dividends">
               how much you need to invest to make $1,000 a month in dividends
             </Link>
+            , see{" "}
+            <Link href="/blog/how-much-dividend-income-does-100000-generate">
+              how much $100,000 can pay in dividends
+            </Link>
+            , or work out{" "}
+            <Link href="/blog/how-much-do-you-need-to-retire-on-dividends">
+              how much you need to retire on dividends
+            </Link>
             . For decisions about your own money,
             consider speaking with a qualified financial professional.
           </p>

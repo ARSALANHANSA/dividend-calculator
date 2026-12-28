@@ -17,6 +17,8 @@ export const siteConfig = {
   googleSiteVerification: "28hWSdkSRnHyaAx7EjMfjosdquDuMwRrVFOUm4ckweg",
   // Date the content was last reviewed. Update when guides are revised.
   lastReviewed: "2026-12-21",
+  // Date the dividend guides and homepage were last revised (legal pages use lastReviewed).
+  guidesReviewed: "2026-12-28",
   mainNav: [
     { href: "/", label: "Calculator" },
     { href: "/dividend-guides", label: "Dividend Guides" },

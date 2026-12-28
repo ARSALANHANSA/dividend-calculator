@@ -2,8 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUp, Calculator } from "lucide-react";
 import DataTable from "@/components/blog/DataTable";
+import QuickCalculator from "@/components/calculator/QuickCalculator";
 import DividendCalculator from "@/components/calculator/DividendCalculator";
 import FaqList from "@/components/FaqList";
+import InlineText from "@/components/InlineText";
 import JsonLd from "@/components/JsonLd";
 import PageHeader from "@/components/PageHeader";
 import { getGuide, guides } from "@/data/guides";
@@ -36,7 +38,7 @@ export default function GuidePage({ params }: Props) {
 
   const path = `/dividend-guides/${guide.slug}`;
   const related = guide.related.map(getGuide).filter((g) => g !== undefined);
-  const reviewed = new Date(`${siteConfig.lastReviewed}T00:00:00Z`).toLocaleDateString("en-US", {
+  const reviewed = new Date(`${siteConfig.guidesReviewed}T00:00:00Z`).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -50,16 +52,17 @@ export default function GuidePage({ params }: Props) {
     description: guide.metaDescription,
     url: absoluteUrl(path),
     mainEntityOfPage: absoluteUrl(path),
-    dateModified: siteConfig.lastReviewed,
+    dateModified: siteConfig.guidesReviewed,
     inLanguage: "en-US",
     author: publisherJsonLd,
     publisher: publisherJsonLd,
   };
 
-  const appJsonLd = guide.calculator && {
+  const appName = guide.calculator ? guide.title : guide.quickCalculator?.heading;
+  const appJsonLd = appName && {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: guide.title,
+    name: appName,
     url: absoluteUrl(path),
     applicationCategory: "FinanceApplication",
     operatingSystem: "Any (web browser)",
@@ -110,6 +113,13 @@ export default function GuidePage({ params }: Props) {
             {guide.definition}
           </p>
 
+          {guide.quickCalculator && (
+            <section id="quick-calculator">
+              <h2>{guide.quickCalculator.heading}</h2>
+              <QuickCalculator kind={guide.quickCalculator.kind} />
+            </section>
+          )}
+
           {guide.formula && (
             <>
               <h2>The formula</h2>
@@ -128,11 +138,17 @@ export default function GuidePage({ params }: Props) {
           {guide.sections.map((section) => (
             <section key={section.heading}>
               <h2>{section.heading}</h2>
-              {section.paragraphs?.map((p) => <p key={p}>{p}</p>)}
+              {section.paragraphs?.map((p) => (
+                <p key={p}>
+                  <InlineText text={p} />
+                </p>
+              ))}
               {section.bullets && (
                 <ul>
                   {section.bullets.map((b) => (
-                    <li key={b}>{b}</li>
+                    <li key={b}>
+                      <InlineText text={b} />
+                    </li>
                   ))}
                 </ul>
               )}
@@ -205,9 +221,7 @@ export default function GuidePage({ params }: Props) {
           <p>
             {related[0] ? (
               <>
-                Continue with{" "}
-                <Link href={`/dividend-guides/${related[0].slug}`}>{related[0].shortTitle.toLowerCase()}</Link>, or
-                plug what you&apos;ve learned into the <Link href="/">dividend calculator</Link> and compare a few
+                Read <Link href={`/dividend-guides/${related[0].slug}`}>{related[0].title}</Link>, or plug what you&apos;ve learned into the <Link href="/">dividend calculator</Link> and compare a few
                 scenarios.
               </>
             ) : (

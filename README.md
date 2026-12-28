@@ -37,8 +37,9 @@ variables are needed. The canonical domain lives in `lib/site-config.ts`, not in
 2. **Legal review**: have the Privacy Policy, Terms, and Disclaimer reviewed for your jurisdiction, including
    the governing law and liability sections. Confirm your hosting provider's logging practices, which the
    Privacy Policy mentions.
-3. **Content review date**: update `lastReviewed` in `lib/site-config.ts` whenever guides are revised. It
-   feeds the "Last reviewed" dates, the sitemap, and the Article structured data.
+3. **Content review dates**: in `lib/site-config.ts`, update `guidesReviewed` whenever guides or the homepage
+   are revised, and `lastReviewed` for the other pages. They
+   feed the "Last reviewed" dates, the sitemap, and the Article structured data.
 4. **Domain redirect**: at your host, 301/308-redirect `www.dividend-calculator.pro` to `dividend-calculator.pro`
    (the canonical domain set in `lib/site-config.ts`).
 5. Submit `https://dividend-calculator.pro/sitemap.xml` in Google Search Console.
@@ -57,6 +58,7 @@ components/
 data/                    Guide content (guides.ts) and FAQs (faqs.ts)
 lib/
   dividend.ts            Pure projection logic (no React)
+  quick-calc.ts          Math and IRS limits for the small guide calculators (update limits yearly)
   validation.ts          Form parsing and validation
   format.ts              USD / percent formatting
   consent.ts             Consent storage helpers (hasConsent() for any future optional script)

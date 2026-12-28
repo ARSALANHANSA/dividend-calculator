@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { compareDrip, dividendPerShareToYield, projectDividends, yieldToDividendPerShare } from "../lib/dividend.ts";
 import { DEFAULT_FORM_VALUES, parseNumber, validateForm } from "../lib/validation.ts";
+import { dividendCagr, payoutRatio, qualifiedDividendTax, qualifiedRateRows } from "../lib/quick-calc.ts";
 
 const base = {
   initialShares: 100,
@@ -180,4 +181,37 @@ test("unusually high yield produces a warning, not an error", () => {
   const result = validateForm({ ...DEFAULT_FORM_VALUES, dividendYield: "20" });
   assert.equal(result.ok, true);
   assert.equal(result.warnings.length, 1);
+});
+
+test("payout ratio is dividends over earnings, and undefined for losses", () => {
+  close(payoutRatio(2.4, 4), 60);
+  close(payoutRatio(5, 4), 125);
+  assert.equal(payoutRatio(1, 0), null);
+  assert.equal(payoutRatio(1, -2), null);
+});
+
+test("dividend CAGR matches the guide's worked example", () => {
+  close(dividendCagr(2, 2.95, 8), 4.98, 0.01);
+  close(dividendCagr(2, 1, 1), -50);
+});
+
+test("qualified dividends are stacked on other income", () => {
+  const split = qualifiedDividendTax(2026, "single", 40000, 15000);
+  close(split.at0, 9450);
+  close(split.at15, 5550);
+  close(split.tax, 832.5);
+  // Spans all three bands: 1,450 at 0%, 496,050 at 15%, 54,500 at 20%.
+  const all = qualifiedDividendTax(2026, "single", 48000, 552000);
+  close(all.at0 + all.at15 + all.at20, 552000);
+  close(all.tax, 496050 * 0.15 + 54500 * 0.2);
+  // Entirely above the 15% limit, and no dividends at all.
+  close(qualifiedDividendTax(2027, "joint", 700000, 1000).tax, 200);
+  assert.equal(qualifiedDividendTax(2027, "head", 1000, 0).effectiveRate, 0);
+});
+
+test("rate table rows come from the IRS limits", () => {
+  assert.deepEqual(qualifiedRateRows(2027)[0], ["Single", "Up to $51,050", "$51,051 to $563,200", "Over $563,200"]);
+  assert.deepEqual(qualifiedRateRows(2026)[3], [
+    "Married filing separately", "Up to $49,450", "$49,451 to $306,850", "Over $306,850",
+  ]);
 });

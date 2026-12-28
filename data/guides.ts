@@ -1,3 +1,4 @@
+import { qualifiedRateRows } from "@/lib/quick-calc";
 import type { Guide, Source } from "@/types/content";
 
 // Sources checked on 2026-11-01. Keep URLs to official publications.
@@ -16,6 +17,12 @@ const SOURCES = {
     label: "IRS Revenue Procedure 2025-32 (2026 inflation adjustments, sections 4.01 and 4.03)",
     url: "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
   },
+  irsRevProc202635: {
+    label: "IRS Revenue Procedure 2026-35 (2027 inflation adjustments, section 3.03)",
+    url: "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+  },
+  irsPub519: { label: "IRS Publication 519, U.S. Tax Guide for Aliens", url: "https://www.irs.gov/publications/p519" },
+  irs1099DivInstructions: { label: "IRS: Instructions for Form 1099-DIV", url: "https://www.irs.gov/instructions/i1099div" },
   irs1099Div: { label: "IRS: About Form 1099-DIV, Dividends and Distributions", url: "https://www.irs.gov/forms-pubs/about-form-1099-div" },
   jpmJepq: {
     label: "J.P. Morgan Asset Management: JPMorgan Nasdaq Equity Premium Income ETF (JEPQ)",
@@ -34,9 +41,10 @@ export const guides: Guide[] = [
     slug: "dividend-yield",
     shortTitle: "Dividend Yield",
     title: "Dividend Yield: What It Means and How to Calculate It",
-    metaTitle: "Dividend Yield Calculator Guide: Formula and Examples",
+    metaTitle: "Dividend Yield Calculator: Formula and Worked Examples",
     metaDescription:
-      "Learn what dividend yield measures, how to calculate it from the annual dividend and share price, and why a high yield is not always a good sign.",
+      "Enter a dividend and share price to get the yield. Then see the formula worked step by step, trailing vs. forward yield, and when a high yield is a warning.",
+    quickCalculator: { heading: "Dividend yield calculator", kind: "yield" },
     summary: "The formula for dividend yield, trailing vs. forward yield, and why yield moves when the share price does.",
     definition:
       "Dividend yield is a stock's annual dividend per share divided by its current share price, expressed as a percentage. It tells you how much cash income the investment pays each year relative to what it costs to buy today.",
@@ -47,10 +55,19 @@ export const guides: Guide[] = [
     ],
     sections: [
       {
+        heading: "How to calculate dividend yield, step by step",
+        bullets: [
+          "Find the latest regular dividend per share and how many times a year it is paid. Leave out one-time special dividends.",
+          "Multiply the two to get the annual dividend. A $0.60 quarterly payment is $0.60 × 4 = $2.40 a year; a $0.20 monthly payment is $0.20 × 12, also $2.40.",
+          "Divide by the current share price and multiply by 100. At $80 a share, $2.40 ÷ $80 × 100 = 3.0%.",
+          "To turn a yield back into income, multiply it by the amount invested. This table of [dividend income from $100,000](/blog/how-much-dividend-income-does-100000-generate) does that for yields from 1.5% to 10%."
+        ]
+      },
+      {
         heading: "How dividend yield affects your income",
         paragraphs: [
           "Yield is the bridge between the money you invest and the cash it produces. At a 3% yield, every $1,000 invested produces about $30 a year in dividends, before tax, as long as the dividend stays the same.",
-          "Because yield is calculated from today's price, it changes every time the share price moves, even if the company never changes its dividend. A falling price pushes the yield up; a rising price pushes it down. Your actual income depends on the dividend per share and how many shares you own, not on the yield figure itself.",
+          "Because yield is calculated from today's price, it changes every time the share price moves, even if the company never changes its dividend. A falling price pushes the yield up; a rising price pushes it down. That is why a sudden high yield is worth checking against the [payout ratio](/dividend-guides/payout-ratio). Your actual income depends on the dividend per share and how many shares you own, not on the yield figure itself.",
         ],
       },
       {
@@ -119,6 +136,11 @@ export const guides: Guide[] = [
           "There is no single good number. Typical yields vary by industry, interest rates, and market conditions. Compare a yield with similar companies and with the company's own history, and look at whether earnings and cash flow support the payment.",
       },
       {
+        question: "Do I use the price I paid or the current price?",
+        answer:
+          "Dividend yield uses the current share price. Dividing the dividend by the price you originally paid gives a different measure called yield on cost, which shows the income on your own money.",
+      },
+      {
         question: "Why did my stock's yield change when the dividend didn't?",
         answer: "Yield is the dividend divided by the current price. When the share price moves, the yield moves the opposite way, even if the dividend stays the same.",
       },
@@ -134,9 +156,9 @@ export const guides: Guide[] = [
     slug: "dividend-reinvestment-drip",
     shortTitle: "Dividend Reinvestment (DRIP)",
     title: "Dividend Reinvestment (DRIP): How Reinvesting Dividends Compounds",
-    metaTitle: "DRIP Calculator Guide: How Dividend Reinvestment Works",
+    metaTitle: "How Dividend Reinvestment (DRIP) Works: Formula, Price, Tax",
     metaDescription:
-      "See how a dividend reinvestment plan (DRIP) buys more shares with each payment, how the compounding math works, and how reinvested dividends are taxed.",
+      "$10,000 at a 4% yield grows to about $21,911 in 20 years with DRIP, or $18,000 without. See the math, how to find your average DRIP price, and the tax rules.",
     summary: "How each reinvested payment buys more shares, a worked 20-year comparison, and the tax point many people miss.",
     definition:
       "Dividend reinvestment means using each dividend payment to buy more shares of the same investment instead of taking the cash. Programs that do this automatically are called dividend reinvestment plans, or DRIPs. They can be run by a brokerage or offered directly by a company.",
@@ -166,10 +188,17 @@ export const guides: Guide[] = [
         ],
       },
       {
+        heading: "How to calculate your average DRIP price",
+        paragraphs: [
+          "Each reinvestment buys at a different price, so your average DRIP price is the total amount reinvested divided by the total shares those payments bought.",
+          "Say four $80 dividends were reinvested at $40, $38, $42 and $40. They bought 2.000, 2.105, 1.905 and 2.000 shares, or about 8.01 shares for $320. The average price is $320 ÷ 8.01 ≈ $39.95. Averaging the four prices directly gives $40, which is slightly off because lower prices buy more shares."
+        ]
+      },
+      {
         heading: "Reinvested dividends are still taxable",
         paragraphs: [
           "In a regular taxable brokerage account, reinvested dividends are generally treated as if you received the cash and then bought shares. IRS Publication 550 explains that you must still report the dividends as income, and if a plan lets you buy shares below fair market value, you report the fair market value of those shares as dividend income.",
-          "Each reinvestment also creates a new purchase with its own cost basis. Keeping records, or relying on your broker's cost-basis reporting, helps you calculate gains correctly when you sell.",
+          "Each reinvestment also creates a new purchase with its own cost basis. Keeping records, or relying on your broker's cost-basis reporting, helps you calculate gains correctly when you sell. See [cost basis for DRIP shares](/blog/cost-basis-for-drip-shares) for how to track it, and [how dividends are taxed](/dividend-guides/dividend-taxes) for the rates.",
         ],
       },
       {
@@ -235,9 +264,10 @@ export const guides: Guide[] = [
     slug: "dividend-growth",
     shortTitle: "Dividend Growth Rate",
     title: "Dividend Growth Rate: How Rising Dividends Change Future Income",
-    metaTitle: "Dividend Growth Calculator Guide: Growth Rate Formula",
+    metaTitle: "Dividend Growth Rate Calculator: Formula and Examples",
     metaDescription:
-      "How to calculate a dividend growth rate, project future dividends, and compare a high-yield, low-growth stock with a low-yield, high-growth one.",
+      "Enter two dividends and the years between them to get the average annual growth rate. Includes the CAGR formula, worked examples and expected growth.",
+    quickCalculator: { heading: "Dividend growth rate calculator", kind: "growth" },
     summary: "How to measure a dividend's historical growth rate and why small differences in growth add up over decades.",
     definition:
       "The dividend growth rate is the annual percentage change in a company's dividend per share. A company that raised its annual dividend from $2.00 to $2.10 grew it by 5% that year.",
@@ -251,9 +281,25 @@ export const guides: Guide[] = [
     ],
     sections: [
       {
+        heading: "How to calculate the dividend growth rate",
+        bullets: [
+          "Look up the total dividend per share for a starting year and the latest full year. Use full-year totals so a change in payment dates doesn't distort the result.",
+          "For a single year, divide the new dividend by the old one and subtract 1. $2.10 ÷ $2.00 − 1 = 5%.",
+          "For several years, use the compound formula (CAGR), because averaging the yearly percentages overstates growth when they vary.",
+          "Count the gaps, not the years. From 2018 to 2026 is eight years of growth, even though it covers nine annual dividends."
+        ]
+      },
+      {
+        heading: "Estimating expected dividend growth",
+        paragraphs: [
+          "Past growth is one guide. Another comes from the business itself: expected growth ≈ return on equity × (1 − payout ratio). A company earning a 12% return on equity that keeps 40% of its profit could grow its dividend by about 12% × 0.40 = 4.8% a year if both figures hold.",
+          "If the historical rate is well above this estimate, the company has probably been raising its [payout ratio](/dividend-guides/payout-ratio), which can't go on forever."
+        ]
+      },
+      {
         heading: "Why growth matters as much as yield",
         paragraphs: [
-          "Yield tells you what an investment pays today. Growth tells you how that payment might change. Over a few years the difference is small, but over decades a faster-growing dividend can overtake a higher starting yield.",
+          "Yield tells you what an investment pays today. Growth tells you how that payment might change. Over a few years the difference is small, but over decades a faster-growing dividend can overtake a higher starting [dividend yield](/dividend-guides/dividend-yield). The effect on your own purchase price is measured by [yield on cost](/blog/yield-on-cost-vs-current-yield).",
           "Growth is not guaranteed. Dividends can be frozen, cut, or eliminated, especially during recessions or when a company's earnings fall. Historical growth describes the past only.",
         ],
       },
@@ -329,12 +375,12 @@ export const guides: Guide[] = [
     slug: "payout-frequency",
     shortTitle: "Payout Frequency",
     title: "Dividend Payout Frequency: Monthly, Quarterly, and Annual Dividends",
-    metaTitle: "Monthly Dividend Calculator Guide: Payout Frequency Explained",
+    metaTitle: "How Often Are Dividends Paid? Monthly, Quarterly or Yearly",
     metaDescription:
-      "How monthly, quarterly, semi-annual, and annual dividend schedules change the size of each payment, cash-flow timing, and DRIP compounding.",
+      "Most US companies pay dividends quarterly; some funds and REITs pay monthly. See how the schedule changes each payment, and how little it changes the total.",
     summary: "How payout schedules change the size and timing of each payment, and how much they really affect compounding.",
     definition:
-      "Payout frequency is how often an investment pays its dividend: monthly, quarterly, semi-annually, or annually. The frequency changes the size and timing of each payment, but not the annual amount the company has declared.",
+      "Payout frequency is how often an investment pays its dividend: monthly, quarterly, semi-annually, or annually. Most US companies pay quarterly. The frequency changes the size and timing of each payment, but not the annual amount the company has declared.",
     formula: [
       { label: "Payment size", expression: "Dividend per payment = Annual dividend per share ÷ Payments per year" },
       { label: "Your payment", expression: "Your payment = Shares owned × Dividend per payment" },
@@ -345,7 +391,7 @@ export const guides: Guide[] = [
         heading: "Common schedules",
         bullets: [
           "Quarterly payments are common among US-listed companies.",
-          "Monthly payments are offered by some funds, real estate investment trusts (REITs), and other income-focused investments.",
+          "Monthly payments are offered by some funds, such as [JEPQ](/dividend-guides/jepq-dividend), and by some real estate investment trusts (REITs) and other income-focused investments.",
           "Semi-annual and annual payments are more common among companies listed outside the US.",
           "Some companies also pay occasional special dividends, which are one-time payments and should not be treated as recurring income.",
         ],
@@ -361,6 +407,7 @@ export const guides: Guide[] = [
         heading: "Monthly income from quarterly dividends",
         paragraphs: [
           "The calculator shows an average monthly income figure (annual income ÷ 12) for every payout schedule. If your holdings pay quarterly, you won't receive that amount every month; you'll receive larger payments four times a year. Some investors hold several companies with different payment months to smooth out cash flow.",
+          "If monthly income is your goal, start from the target instead: see [how much to invest for $1,000 a month in dividends](/blog/how-much-to-invest-for-1000-a-month-in-dividends).",
         ],
       },
     ],
@@ -411,25 +458,20 @@ export const guides: Guide[] = [
   {
     slug: "dividend-taxes",
     shortTitle: "Dividend Taxes",
-    title: "Dividend Tax Rate 2026: How Dividends Are Taxed in the US",
-    metaTitle: "Dividend Tax Rate 2026: How Dividends Are Taxed in the US",
+    title: "How Dividends Are Taxed in the US: 2026 and 2027 Tax Rates",
+    metaTitle: "Dividend Tax Rates 2026 and 2027: Brackets and Calculator",
     metaDescription:
-      "Qualified dividends are taxed at 0%, 15% or 20% and ordinary dividends at 10% to 37%. See the 2026 income limits, the holding period rule and Form 1099-DIV.",
+      "Qualified dividends are taxed at 0%, 15% or 20%; ordinary dividends at 10% to 37%. Check the 2026 and 2027 income limits and estimate your own tax.",
+    quickCalculator: { heading: "Qualified dividend tax calculator", kind: "qualified-tax" },
     summary:
-      "The 2026 dividend tax rates and income limits, qualified vs. ordinary dividends, the holding period, Form 1099-DIV, and the 3.8% NIIT.",
+      "The 2026 and 2027 dividend tax rates and income limits, qualified vs. ordinary dividends, the holding period, Form 1099-DIV, and the 3.8% NIIT.",
     definition:
-      "Yes, dividends are taxable in the US. In a taxable account, qualified dividends are taxed at 0%, 15% or 20% depending on your taxable income; for 2026, the 0% rate applies up to $49,450 for single filers and $98,900 for married couples filing jointly. Ordinary (non-qualified) dividends are taxed at your regular income tax rate, from 10% to 37%. Higher earners may also owe a 3.8% net investment income tax.",
+      "Yes, dividends are taxable in the US. In a taxable account, qualified dividends are taxed at 0%, 15% or 20% depending on your taxable income; for 2026, the 0% rate applies up to $49,450 for single filers and $98,900 for married couples filing jointly, rising to $51,050 and $102,100 for 2027. Ordinary (non-qualified) dividends are taxed at your regular income tax rate, from 10% to 37%. Higher earners may also owe a 3.8% net investment income tax.",
     formula: [
       { label: "Tax on dividends (simplified)", expression: "Dividend tax ≈ Qualified dividends × Qualified rate + Ordinary dividends × Ordinary rate" },
       { label: "After-tax income", expression: "Net dividend = Gross dividend × (1 − Effective tax rate)" },
     ],
     sections: [
-      {
-        heading: "Important: this is general information",
-        paragraphs: [
-          "Tax rules change, rates and income thresholds are adjusted regularly, and your situation depends on your income, filing status, account type, and state. This page is a general educational overview, not tax advice. Check current IRS guidance and consult a qualified tax professional before making decisions.",
-        ],
-      },
       {
         heading: "2026 qualified dividend tax rates",
         paragraphs: [
@@ -438,14 +480,73 @@ export const guides: Guide[] = [
         table: {
           caption: "2026 qualified dividend tax rates by filing status and taxable income",
           headers: ["Filing status", "0% rate", "15% rate", "20% rate"],
-          rows: [
-            ["Single", "Up to $49,450", "$49,451 to $545,500", "Over $545,500"],
-            ["Married filing jointly", "Up to $98,900", "$98,901 to $613,700", "Over $613,700"],
-            ["Head of household", "Up to $66,200", "$66,201 to $579,600", "Over $579,600"],
-            ["Married filing separately", "Up to $49,450", "$49,451 to $306,850", "Over $306,850"],
-          ],
+          rows: qualifiedRateRows(2026),
         },
         note: "Source: IRS Revenue Procedure 2025-32, section 4.03, for tax years beginning in 2026 (returns filed in 2027).",
+      },
+      {
+        heading: "2027 qualified dividend tax rates",
+        paragraphs: [
+          "The rates stay at 0%, 15% and 20% for 2027, and the income limits rise with inflation. They apply to dividends paid during 2027, which you report on the return you file in 2028.",
+        ],
+        table: {
+          caption: "2027 qualified dividend tax rates by filing status and taxable income",
+          headers: ["Filing status", "0% rate", "15% rate", "20% rate"],
+          rows: qualifiedRateRows(2027),
+        },
+        note: "Source: IRS Revenue Procedure 2026-35, section 3.03, for tax years beginning in 2027.",
+      },
+      {
+        heading: "Ordinary dividend tax rates for 2026",
+        paragraphs: [
+          "Ordinary dividends that aren't qualified are taxed at the same federal rates as wages and interest. These are the 2026 brackets for the two most common filing statuses:"
+        ],
+        table: {
+          caption: "2026 federal income tax rates that apply to ordinary dividends",
+          headers: [
+            "Rate",
+            "Single: taxable income",
+            "Married filing jointly: taxable income"
+          ],
+          rows: [
+            [
+              "10%",
+              "Up to $12,400",
+              "Up to $24,800"
+            ],
+            [
+              "12%",
+              "$12,401 to $50,400",
+              "$24,801 to $100,800"
+            ],
+            [
+              "22%",
+              "$50,401 to $105,700",
+              "$100,801 to $211,400"
+            ],
+            [
+              "24%",
+              "$105,701 to $201,775",
+              "$211,401 to $403,550"
+            ],
+            [
+              "32%",
+              "$201,776 to $256,225",
+              "$403,551 to $512,450"
+            ],
+            [
+              "35%",
+              "$256,226 to $640,600",
+              "$512,451 to $768,700"
+            ],
+            [
+              "37%",
+              "Over $640,600",
+              "Over $768,700"
+            ]
+          ]
+        },
+        note: "Source: IRS Revenue Procedure 2025-32, section 4.01."
       },
       {
         heading: "How the brackets work in practice",
@@ -457,30 +558,43 @@ export const guides: Guide[] = [
       {
         heading: "Dividend tax rates in earlier years",
         paragraphs: [
-          "The 0%, 15% and 20% rates for qualified dividends were the same in 2022, 2023, 2024 and 2025. Only the income limits change each year with inflation. For the limits that applied to an earlier tax year, check IRS Topic No. 409 or the Form 1040 instructions for that year.",
+          "The 0%, 15% and 20% rates for qualified dividends were the same in 2022, 2023, 2024 and 2025. Only the income limits change each year with inflation. For 2025, the 0% rate applied up to $48,350 of taxable income for single filers and $96,700 for joint filers, and the 20% rate started above $533,400 and $600,050. For other years, check IRS Topic No. 409 or the Form 1040 instructions for that year.",
         ],
       },
       {
         heading: "Qualified vs. ordinary dividends",
         paragraphs: [
           "Qualified dividends are taxed at the long-term capital gain rates of 0%, 15%, or 20%, depending on your taxable income. Ordinary dividends are taxed at your regular income tax rate, which can be considerably higher.",
-          "To be qualified, a dividend generally has to be paid by a US corporation or a qualifying foreign corporation, and you must meet a holding period. For common stock, IRS Publication 550 says you must have held the stock for more than 60 days during the 121-day period that begins 60 days before the ex-dividend date. Some payments, such as many distributions from REITs and money market funds, are generally not qualified.",
+          "To be qualified, a dividend generally has to be paid by a US corporation or a qualifying foreign corporation, and you must meet a holding period. For common stock, IRS Publication 550 says you must have held the stock for more than 60 days during the 121-day period that begins 60 days before the [ex-dividend date](/dividend-guides/ex-dividend-date). Some payments, such as many distributions from REITs and money market funds, are generally not qualified.",
         ],
       },
       {
         heading: "Form 1099-DIV",
         paragraphs: [
           "Brokerages and other payers report dividends on Form 1099-DIV. Box 1a shows total ordinary dividends, and Box 1b shows the portion that is qualified. The payer determines which dividends are qualified and reports them on the form.",
+          "Box 2e, section 897 ordinary dividends, relates to gains on US real property held by some funds and REITs. IRS instructions say payers don't need to complete it for US individuals.",
         ],
       },
       {
         heading: "Other rules to know",
         bullets: [
-          "Reinvested dividends are generally taxable in the year they are paid, even though you never received cash.",
+          "[Reinvested dividends](/dividend-guides/dividend-reinvestment-drip) are generally taxable in the year they are paid, even though you never received cash.",
           "The net investment income tax (NIIT) adds 3.8% for individuals whose modified adjusted gross income exceeds $200,000 (single or head of household), $250,000 (married filing jointly), or $125,000 (married filing separately), according to IRS Topic 559.",
           "Dividends inside tax-advantaged accounts such as IRAs and 401(k)s are generally not taxed when paid. Taxes, if any, depend on the account type and the rules for withdrawals.",
           "Many states tax dividends as income. Dividends from foreign companies may have foreign tax withheld, which may be eligible for a credit.",
         ],
+      },
+      {
+        heading: "US dividend tax for foreign investors",
+        paragraphs: [
+          "If you're a nonresident alien, US-source dividends that aren't connected with a US business are generally taxed at a flat 30%, or a lower rate if your country has a tax treaty with the US, according to IRS Publication 519. The 0%, 15% and 20% brackets above don't apply to that income. The tax is normally withheld before the dividend reaches you, and your own country may tax it as well."
+        ]
+      },
+      {
+        heading: "Before you rely on these figures",
+        paragraphs: [
+          "Tax rules change, and your situation depends on your income, filing status, account type, and state. This page is a general educational overview, not tax advice. Check current IRS guidance and consult a qualified tax professional before making decisions."
+        ]
       },
       {
         heading: "Using the tax rate field in the calculator",
@@ -545,25 +659,27 @@ export const guides: Guide[] = [
       },
       {
         question: "Does the calculator tell me how much tax I will owe?",
-        answer: "No. It applies the single rate you enter as a rough estimate. Your actual tax depends on many factors it does not model.",
+        answer: "Not exactly. The calculator on this page estimates federal tax on qualified dividends only, and the main Dividend Calculator applies the single rate you enter. Your actual tax depends on factors neither one models, such as state tax and capital gains.",
       },
     ],
     related: ["ex-dividend-date", "dividend-reinvestment-drip", "dividend-yield"],
-    sources: [SOURCES.irsRevProc202532, SOURCES.irsTopic404, SOURCES.irsPub550, SOURCES.irs1099Div, SOURCES.irsTopic559, SOURCES.irsTopic409],
+    sources: [SOURCES.irsRevProc202532, SOURCES.irsRevProc202635, SOURCES.irsTopic404, SOURCES.irsPub550, SOURCES.irsPub519, SOURCES.irs1099Div, SOURCES.irs1099DivInstructions, SOURCES.irsTopic559, SOURCES.irsTopic409],
   },
   {
     slug: "payout-ratio",
     shortTitle: "Payout Ratio",
     title: "Dividend Payout Ratio: Formula, Meaning, and How to Calculate It",
-    metaTitle: "Payout Ratio Formula: How to Calculate Dividend Payout Ratio",
+    metaTitle: "Dividend Payout Ratio: Formula, Calculator and Examples",
     metaDescription:
-      "Payout ratio = dividends per share ÷ earnings per share × 100. Learn what the dividend payout ratio means, how to calculate it, and what a high ratio signals.",
+      "Payout ratio = dividends per share ÷ earnings per share × 100. Calculate it here, then see what a high, low or negative ratio says about the dividend.",
+    quickCalculator: { heading: "Dividend payout ratio calculator", kind: "payout-ratio" },
     summary: "The payout ratio formula, a step-by-step calculation, what the number means, and why it varies by industry.",
     definition:
       "The dividend payout ratio is the percentage of a company's earnings paid to shareholders as dividends. The formula is: payout ratio = dividends per share ÷ earnings per share × 100. A company that earns $4.00 per share and pays $2.40 per share in dividends has a 60% payout ratio, meaning it pays out 60% of its profit and keeps 40%.",
     formula: [
       { label: "Payout ratio formula (per share)", expression: "Payout ratio (%) = Dividends per share ÷ Earnings per share × 100" },
       { label: "Payout ratio formula (company totals)", expression: "Payout ratio (%) = Total dividends paid ÷ Net income × 100" },
+      { label: "Dividend from a target payout ratio", expression: "Dividends per share = Earnings per share × Target payout ratio" },
       { label: "Cash flow payout ratio", expression: "Cash payout ratio (%) = Dividends paid ÷ Free cash flow × 100" },
       {
         label: "Sustainable growth estimate",
@@ -605,6 +721,13 @@ export const guides: Guide[] = [
         ],
       },
       {
+        heading: "Target payout ratio: working backwards to the dividend",
+        paragraphs: [
+          "Some companies set a target payout ratio, such as 50% of earnings, and let the dividend follow profits. Rearranging the formula gives the dividend that target implies: with earnings of $4.00 per share and a 50% target, the dividend would be $4.00 × 0.50 = $2.00 per share.",
+          "It also shows how much room a dividend has. If earnings fell to $3.00, keeping a $2.40 dividend would lift the ratio from 60% to 80%."
+        ]
+      },
+      {
         heading: "Industry differences",
         bullets: [
           "Mature businesses with steady cash flow often pay out a larger share of earnings than fast-growing companies that reinvest heavily.",
@@ -615,7 +738,7 @@ export const guides: Guide[] = [
       {
         heading: "Connecting payout ratio to the calculator",
         paragraphs: [
-          "The calculator does not ask for a payout ratio, but it can inform the dividend growth rate you enter. If a company already pays out nearly all its earnings, dividend growth above its earnings growth is hard to sustain, so a conservative growth assumption may be more realistic.",
+          "The calculator does not ask for a payout ratio, but it can inform the [dividend growth rate](/dividend-guides/dividend-growth) you enter. If a company already pays out nearly all its earnings, dividend growth above its earnings growth is hard to sustain, so a conservative growth assumption may be more realistic.",
         ],
       },
     ],
@@ -686,6 +809,13 @@ export const guides: Guide[] = [
     summary: "When the ex-dividend date is, how to find it, the four dividend dates, and why the price usually adjusts on the ex-date.",
     definition:
       "The ex-dividend date (ex-date) is the first trading day a stock trades without the right to its next dividend. To receive the dividend, you must buy the shares before the ex-dividend date, at the latest on the previous trading day. If you buy on or after the ex-date, the seller gets the dividend. For most US stocks, the ex-dividend date falls on the same day as the record date.",
+    formula: [
+      {
+        label: "Expected ex-dividend price",
+        expression: "Ex-dividend price ≈ Previous closing price − Dividend per share",
+        note: "A theoretical opening price. Normal market moves on the day can hide the drop.",
+      },
+    ],
     sections: [
       {
         heading: "The four dividend dates",
@@ -720,9 +850,16 @@ export const guides: Guide[] = [
         ],
       },
       {
+        heading: "Ex-dividend dates for mutual funds and ETFs",
+        paragraphs: [
+          "Funds have ex-dividend dates too. On that day a fund's net asset value (NAV) drops by the amount of the distribution, because the money is leaving the fund.",
+          "If you buy a fund in a taxable account just before a large year-end distribution, you can owe tax on it even though your total value hasn't risen. Checking the fund's distribution calendar first avoids that surprise."
+        ]
+      },
+      {
         heading: "Ex-dividend dates and taxes",
         paragraphs: [
-          "The ex-dividend date is also the reference point for the IRS holding period that determines whether a dividend is qualified. Holding a stock only briefly around the ex-date can make the dividend ordinary rather than qualified. See the dividend taxes guide for details.",
+          "The ex-dividend date is also the reference point for the IRS holding period that determines whether a dividend is qualified. Holding a stock only briefly around the ex-date can make the dividend ordinary rather than qualified. See [how dividends are taxed](/dividend-guides/dividend-taxes) for the 60-day rule and the rates.",
         ],
       },
       {
@@ -792,7 +929,7 @@ export const guides: Guide[] = [
     title: "JEPQ Dividend Calculator",
     metaTitle: "JEPQ Dividend Calculator: Monthly Income and DRIP Estimates",
     metaDescription:
-      "How the JEPQ dividend works: why JEPQ pays monthly, why the amount changes, how its income is taxed, and how to estimate your own JEPQ income with DRIP.",
+      "Enter your JEPQ shares or dollar amount to estimate monthly income, with or without DRIP. Plus why the payment changes each month and how it is taxed.",
     summary:
       "Estimate your monthly JEPQ income, total distributions, and growth with reinvestment. Below the calculator: why JEPQ pays every month and why the payment changes.",
     calculator: {
@@ -840,7 +977,7 @@ export const guides: Guide[] = [
       {
         heading: "How JEPQ distributions are taxed",
         paragraphs: [
-          "In a US taxable account, income from options and equity-linked notes generally doesn't count as qualified dividends, so a large part of JEPQ's distribution may be taxed at ordinary income rates rather than the lower qualified-dividend rates. The exact split changes each year and is reported on your Form 1099-DIV.",
+          "In a US taxable account, income from options and equity-linked notes generally doesn't count as qualified dividends, so a large part of JEPQ's distribution may be taxed at ordinary income rates rather than the lower [qualified dividend rates](/dividend-guides/dividend-taxes). The exact split changes each year and is reported on your Form 1099-DIV.",
           "Reinvested distributions are taxed the same way as cash ones. In a tax-advantaged account such as an IRA, distributions aren't taxed when paid. Investors outside the US may face withholding tax on US fund distributions; the rate depends on your country and any tax treaty.",
         ],
       },
@@ -906,6 +1043,11 @@ export const guides: Guide[] = [
           "Multiply your shares by the latest monthly distribution per share for a rough figure, or use the 12-month total divided by 12 for a steadier average. Enter your numbers in the calculator with Monthly frequency to project income over time.",
       },
       {
+        question: "How much JEPQ do I need to make $1,000 a month?",
+        answer:
+          "Divide $12,000 by the last 12 months of distributions per share. Using this page's example figures of $4.50 a year and a $50 share price, that is about 2,667 shares, or roughly $133,000. Use current figures for a real estimate, and remember the monthly amount varies.",
+      },
+      {
         question: "Where can I find JEPQ's current yield and distribution history?",
         answer:
           "On J.P. Morgan Asset Management's official JEPQ page or through your brokerage. This site doesn't show live fund data, so always check a current source before entering numbers.",
@@ -925,7 +1067,7 @@ export const guides: Guide[] = [
     title: "VYM Dividend Calculator",
     metaTitle: "VYM Dividend Calculator: Quarterly Income and DRIP Growth",
     metaDescription:
-      "How the VYM dividend works: what Vanguard's High Dividend Yield ETF holds, when it pays, how its dividends are taxed, and how to project your VYM income.",
+      "Enter your VYM shares or dollar amount to project quarterly income, dividend growth and DRIP. Plus when VYM pays and how its dividends are taxed.",
     summary:
       "Estimate your quarterly VYM income and how dividend growth and reinvestment could build it over time. Below the calculator: what VYM holds and how it pays.",
     calculator: {
@@ -973,7 +1115,7 @@ export const guides: Guide[] = [
       {
         heading: "How VYM dividends are taxed",
         paragraphs: [
-          "In a US taxable account, dividends from US companies held long enough are often qualified and taxed at lower rates than ordinary income, though some of a fund's distribution can be non-qualified. Your Form 1099-DIV shows the exact split each year.",
+          "In a US taxable account, dividends from US companies held long enough are often [qualified and taxed at lower rates](/dividend-guides/dividend-taxes) than ordinary income, though some of a fund's distribution can be non-qualified. Your Form 1099-DIV shows the exact split each year.",
           "Reinvested dividends are taxed the same way as cash ones. Investors outside the US may face withholding tax on dividends from US funds; the rate depends on your country and any tax treaty.",
         ],
       },

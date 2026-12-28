@@ -161,13 +161,13 @@ export const posts: BlogPost[] = [
   {
     slug: "how-much-dividend-income-does-100000-generate",
     title: "How Much Dividend Income Does $100,000 Generate?",
-    metaTitle: "How Much Dividend Income Does $100,000 Generate?",
+    metaTitle: "How Much Can You Make in Dividends With $100K? By Yield",
     metaDescription:
-      "$100,000 pays about $2,000 to $8,000 a year in dividends. See income at every yield, after-tax figures, and how DRIP grows it over 20 years.",
+      "At a 4% yield, $100,000 pays about $333 a month in dividends. See monthly and yearly income at yields from 1.5% to 10%, after tax and with DRIP.",
     summary:
       "Income from $100,000 at every common yield, what you keep after taxes, and a 20-year projection with and without reinvestment.",
     published: "2026-11-10",
-    updated: "2026-11-10",
+    updated: "2026-12-28",
     readingMinutes: 8,
     faqs: [
       {
