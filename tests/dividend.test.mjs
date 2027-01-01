@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { compareDrip, dividendPerShareToYield, isMeaningful, projectDividends, yieldToDividendPerShare } from "../lib/dividend.ts";
 import { DEFAULT_FORM_VALUES, parseNumber, validateForm } from "../lib/validation.ts";
 import { dividendCagr, payoutRatio, qualifiedDividendTax, qualifiedRateRows } from "../lib/quick-calc.ts";
+import { dividendYields, priceForYield, simulateDrip } from "../lib/tools.ts";
 
 const base = {
   initialShares: 100,
@@ -243,4 +244,57 @@ test("other currency symbols are accepted and error messages use the right artic
   const { errors } = validateForm({ ...DEFAULT_FORM_VALUES, initialInvestment: "", dividendYield: "" });
   assert.equal(errors.initialInvestment, "Enter an initial investment.");
   assert.equal(errors.dividendYield, "Enter a dividend yield.");
+});
+
+test("yield tool matches its worked example", () => {
+  const y = dividendYields(62, [0.45, 0.45, 0.48, 0.48]);
+  close(y.trailingYield, 3);
+  close(y.forwardYield, (1.92 / 62) * 100);
+  close(priceForYield(y.forwardDividend, 3.5), 54.857143, 1e-5);
+  close(dividendYields(100, Array(12).fill(0.25)).forwardYield, 3);
+  close(dividendYields(50, [2]).trailingYield, 4);
+  assert.equal(dividendYields(50, [0, 0]).forwardYield, 0);
+});
+
+const drip = {
+  shares: 150, price: 40, dividendPerPayment: 0.4, frequency: 4, years: 1,
+  dividendGrowth: 0, priceGrowth: 0, taxRate: 0, discount: 0, wholeSharesOnly: false,
+};
+
+test("DRIP tool matches its worked example", () => {
+  const fractional = simulateDrip(drip);
+  close(fractional.endingShares, 150 * 1.01 ** 4);
+  close(fractional.averagePrice, 40);
+  const whole = simulateDrip({ ...drip, wholeSharesOnly: true });
+  assert.equal(whole.endingShares, 156);
+  close(whole.leftoverCash, 3.2);
+  assert.deepEqual(whole.rows.map((r) => r.bought), [1, 2, 1, 2]);
+  const discounted = simulateDrip({ ...drip, discount: 5 });
+  close(discounted.endingShares, 150 * (1 + 0.4 / 38) ** 4);
+  close(discounted.averagePrice, 38);
+});
+
+test("DRIP tool edge cases", () => {
+  // No dividend, or all of it taxed away, buys nothing.
+  assert.equal(simulateDrip({ ...drip, dividendPerPayment: 0 }).averagePrice, null);
+  close(simulateDrip({ ...drip, taxRate: 100 }).endingShares, 150);
+  // An exact full share is bought despite rounding.
+  assert.equal(simulateDrip({ ...drip, shares: 100, wholeSharesOnly: true }).rows[0].bought, 1);
+  assert.equal(simulateDrip({ ...drip, shares: 100 }).firstFullShare, 1);
+  assert.equal(simulateDrip({ ...drip, shares: 10 }).firstFullShare, null);
+  // No money is lost: dividends received equal money spent plus leftover cash.
+  const r = simulateDrip({ ...drip, shares: 7, years: 20, dividendGrowth: 6, priceGrowth: -2, taxRate: 15, wholeSharesOnly: true });
+  const received = r.rows.reduce((sum, row) => sum + row.payment, 0);
+  close(received, r.sharesGained * r.averagePrice + r.leftoverCash, 1e-6);
+});
+
+test("DRIP tool agrees with the main calculator", () => {
+  const main = projectDividends({
+    ...base, payoutFrequency: 4, years: 15, dividendGrowthRate: 5, priceGrowthRate: 4, taxRate: 15,
+  }).summary;
+  const tool = simulateDrip({
+    ...drip, shares: 100, price: 50, dividendPerPayment: 0.5, years: 15, dividendGrowth: 5, priceGrowth: 4, taxRate: 15,
+  });
+  close(tool.endingShares, main.endingShares);
+  close(tool.valueWithDrip, main.endingTotalValue, 1e-4);
 });

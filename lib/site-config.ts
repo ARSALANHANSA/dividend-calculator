@@ -24,6 +24,8 @@ export const siteConfig = {
   // Date each page's content last changed. Shown on the page and used in the sitemap.
   pageUpdated: {
     "/": "2027-01-01",
+    "/dividend-yield-calculator": "2027-01-02",
+    "/drip-calculator": "2027-01-02",
     "/faq": "2027-01-01",
     "/about": "2027-01-01",
     "/contact": "2026-11-04",

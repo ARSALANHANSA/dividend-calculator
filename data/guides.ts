@@ -40,9 +40,10 @@ export const guides: Guide[] = [
   {
     slug: "dividend-yield",
     published: "2026-11-01",
+    updated: "2027-01-01",
     shortTitle: "Dividend Yield",
     title: "Dividend Yield: What It Means and How to Calculate It",
-    metaTitle: "Dividend Yield Calculator: Formula and Worked Examples",
+    metaTitle: "How to Calculate Dividend Yield: Formula and Calculator",
     metaDescription:
       "Enter a dividend and share price to get the yield. Then see the formula worked step by step, trailing vs. forward yield, and when a high yield is a warning.",
     quickCalculator: { heading: "Dividend yield calculator", kind: "yield" },
@@ -76,6 +77,7 @@ export const guides: Guide[] = [
         paragraphs: [
           "Financial websites usually show one of two versions. Trailing yield uses the dividends actually paid over the past 12 months. Forward yield takes the most recent dividend payment and multiplies it by the number of payments per year, assuming that rate continues.",
           "Forward yield reflects recent dividend increases or cuts sooner, but it is an assumption about the future. Trailing yield is based on real payments but can lag behind changes. When you enter a yield in the calculator, check which version your source uses.",
+          "To get both from a list of payments, or to find the share price that gives a target yield, use the [dividend yield calculator](/dividend-yield-calculator).",
         ],
       },
       {
@@ -194,7 +196,8 @@ export const guides: Guide[] = [
         heading: "How to calculate your average DRIP price",
         paragraphs: [
           "Each reinvestment buys at a different price, so your average DRIP price is the total amount reinvested divided by the total shares those payments bought.",
-          "Say four $80 dividends were reinvested at $40, $38, $42 and $40. They bought 2.000, 2.105, 1.905 and 2.000 shares, or about 8.01 shares for $320. The average price is $320 ÷ 8.01 ≈ $39.95. Averaging the four prices directly gives $40, which is slightly off because lower prices buy more shares."
+          "Say four $80 dividends were reinvested at $40, $38, $42 and $40. They bought 2.000, 2.105, 1.905 and 2.000 shares, or about 8.01 shares for $320. The average price is $320 ÷ 8.01 ≈ $39.95. Averaging the four prices directly gives $40, which is slightly off because lower prices buy more shares.",
+          "The [DRIP calculator](/drip-calculator) estimates this average for future payments, with whole or fractional shares."
         ]
       },
       {
@@ -258,7 +261,7 @@ export const guides: Guide[] = [
       },
       {
         question: "Is a DRIP calculator different from a dividend calculator?",
-        answer: "A DRIP calculator is a dividend calculator that models reinvestment. This calculator does both: switch reinvestment on or off and compare the results.",
+        answer: "A DRIP calculator is a dividend calculator that models reinvestment. This calculator does both: switch reinvestment on or off and compare the results. Our separate DRIP Calculator page goes further and shows what each payment buys, including whole-share plans and discounts.",
       },
     ],
     related: ["payout-frequency", "dividend-taxes", "dividend-growth"],

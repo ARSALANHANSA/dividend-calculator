@@ -49,6 +49,7 @@ variables are needed. The canonical domain lives in `lib/site-config.ts`, not in
 ```
 app/                     Routes, metadata, sitemap.ts, robots.ts, not-found.tsx, OG image
   page.tsx               Homepage + calculator (targets "dividend calculator")
+  dividend-yield-calculator, drip-calculator  Single-purpose tools (text in data/tools.ts, math in lib/tools.ts)
   dividend-guides/       Guide hub and [slug] guide pages (statically generated)
   about, contact, faq, privacy-policy, terms-and-conditions, cookie-policy, disclaimer
 components/

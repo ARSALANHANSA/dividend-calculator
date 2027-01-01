@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { guides } from "@/data/guides";
+import { tools } from "@/data/tools";
 import CookieSettingsButton from "@/components/cookies/CookieSettingsButton";
 import Logo from "@/components/Logo";
 import CopyrightYear from "./CopyrightYear";
@@ -9,13 +10,31 @@ export default function Footer() {
   return (
     <footer className="mt-24 border-t border-line bg-surface">
       <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="lg:col-span-2">
+        <div>
           <Logo size="sm" />
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
             A free, browser-based tool for estimating dividend income and reinvestment growth, with plain-English
             guides to the numbers behind it.
           </p>
         </div>
+
+        <nav aria-label="Calculators">
+          <h2 className="text-sm font-semibold text-ink">Calculators</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li>
+              <Link href="/" className="text-muted hover:text-ink">
+                Dividend Calculator
+              </Link>
+            </li>
+            {tools.map((tool) => (
+              <li key={tool.path}>
+                <Link href={tool.path} className="text-muted hover:text-ink">
+                  {tool.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <nav aria-label="Dividend guides">
           <h2 className="text-sm font-semibold text-ink">Dividend guides</h2>

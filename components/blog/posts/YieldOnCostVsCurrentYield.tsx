@@ -21,6 +21,7 @@ export default function YieldOnCostVsCurrentYield() {
       <p>
         It answers one question: if I bought today, what income would I get for each dollar I put in? That makes it the
         right number for comparing a stock you might buy against other options. Our{" "}
+        <Link href="/dividend-yield-calculator">dividend yield calculator</Link> works it out from recent payments, and the{" "}
         <Link href="/dividend-guides/dividend-yield">dividend yield guide</Link> covers the formula, trailing vs.
         forward yield, and why yield moves when the price does.
       </p>

@@ -93,7 +93,9 @@ export default function HomePage() {
             contributions you enter, and shows the result year by year.
           </p>
           <p>
-            It works as a dividend income calculator, a dividend yield calculator, and a DRIP calculator in one: switch
+            It works as a dividend income calculator, a{" "}
+            <Link href="/dividend-yield-calculator">dividend yield calculator</Link>, and a{" "}
+            <Link href="/drip-calculator">DRIP calculator</Link> in one: switch
             dividend reinvestment on or off and the results show both outcomes side by side. Everything runs in your
             browser. Your numbers aren&apos;t sent anywhere or saved, and you don&apos;t need an account.
           </p>

@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     page("/", 1),
+    page("/dividend-yield-calculator", 0.9),
+    page("/drip-calculator", 0.9),
     entry("/dividend-guides", latest(guideDates), 0.8),
     ...guides.map((g, i) => entry(`/dividend-guides/${g.slug}`, guideDates[i], 0.7)),
     entry("/blog", latest(posts.map((p) => p.updated)), 0.7),

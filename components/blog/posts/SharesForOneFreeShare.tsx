@@ -165,7 +165,8 @@ export default function SharesForOneFreeShare() {
       </p>
       <p>
         If your broker only reinvests into whole shares, the number matters more. A payment that is too small to buy
-        one share usually stays in your account as cash. Check your broker&apos;s DRIP rules before you set a target.
+        one share usually stays in your account as cash. Check your broker&apos;s DRIP rules before you set a target. The{" "}
+        <Link href="/drip-calculator">DRIP calculator</Link> shows the difference between whole and fractional shares.
       </p>
 
       <h2>Is the share really free?</h2>
