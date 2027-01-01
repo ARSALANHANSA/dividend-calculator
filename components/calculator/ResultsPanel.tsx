@@ -39,6 +39,8 @@ export default function ResultsPanel({
   const frequencyLabel = PAYOUT_FREQUENCY_LABELS[inputs.payoutFrequency].toLowerCase();
   const startingYield = (inputs.annualDividendPerShare / inputs.sharePrice) * 100;
   const netLabel = hasTax ? " after tax" : "";
+  const firstYearIncome = formatCurrency(rows[0].netDividends);
+  const currentIncome = formatCurrency(summary.startingAnnualIncome);
 
   return (
     <div className="space-y-6">
@@ -58,8 +60,13 @@ export default function ResultsPanel({
               {formatCurrency(summary.finalAnnualNet)}
             </dd>
             <dd className="mt-1 text-sm font-medium opacity-80">
-              Year 1 income: {formatCurrency(summary.startingAnnualIncome)} before tax
+              Year 1 income: {firstYearIncome}{netLabel}
             </dd>
+            {firstYearIncome !== currentIncome && (
+              <dd className="mt-0.5 text-sm font-medium opacity-80">
+                From the shares you own today: {currentIncome} a year{hasTax ? " before tax" : ""}
+              </dd>
+            )}
           </dl>
           <dl className="grid grid-cols-2 gap-4 bg-raised px-5 py-4 sm:grid-cols-4 sm:px-6">
             <HeroStat label={`Average monthly income${netLabel}`} value={formatCurrency(summary.finalMonthlyNet)} note={`In year ${inputs.years}`} />
@@ -86,7 +93,7 @@ export default function ResultsPanel({
         <GrowthChart rows={rows} startingValue={summary.startingValue} />
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-line">
+      <div className="overflow-x-auto rounded-xl border border-line" tabIndex={0} role="region" aria-label="With and without DRIP comparison table">
         <table className="w-full text-sm tabular-nums">
           <caption className="px-4 pt-3 text-left text-sm font-semibold text-ink">
             With vs. without DRIP (same inputs)
@@ -136,6 +143,8 @@ export default function ResultsPanel({
           price changes {formatPercent(inputs.priceGrowthRate, 1)} a year, applied evenly month by month.
           {inputs.contributionAmount > 0 &&
             ` You add ${formatCurrency(inputs.contributionAmount)} at the end of every ${inputs.contributionFrequency === 12 ? "month" : "year"}, buying shares at that month's price.`}
+          {rows[0].grossDividends - summary.startingAnnualIncome >= 0.5 &&
+            ` Year 1 dividends (${formatCurrency(rows[0].grossDividends)}${hasTax ? " before tax" : ""}) are higher than the ${currentIncome} your current shares pay, because shares added during the year earn dividends too.`}
         </p>
         <p className="mt-2">
           Learn more about{" "}

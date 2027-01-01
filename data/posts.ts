@@ -5,6 +5,11 @@ import type { BlogPost } from "@/types/content";
 export const posts: BlogPost[] = [
   {
     slug: "how-much-dividend-income-is-tax-free",
+    related: [
+      "cost-basis-for-drip-shares",
+      "how-much-do-you-need-to-retire-on-dividends",
+      "how-much-dividend-income-does-100000-generate",
+    ],
     title: "How Much Dividend Income Is Tax-Free in 2027?",
     metaTitle: "How Much Dividend Income Is Tax-Free in 2027?",
     metaDescription:
@@ -38,6 +43,11 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "how-many-shares-for-dividends-to-buy-one-free-share",
+    related: [
+      "cost-basis-for-drip-shares",
+      "yield-on-cost-vs-current-yield",
+      "how-much-to-invest-for-1000-a-month-in-dividends",
+    ],
     title: "How Many Shares Do You Need for Dividends to Buy One Free Share?",
     metaTitle: "How Many Shares for Dividends to Buy One Free Share?",
     metaDescription:
@@ -76,6 +86,11 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "cost-basis-for-drip-shares",
+    related: [
+      "how-many-shares-for-dividends-to-buy-one-free-share",
+      "how-much-dividend-income-is-tax-free",
+      "yield-on-cost-vs-current-yield",
+    ],
     title: "Cost Basis for DRIP Shares: How to Track Reinvested Dividends",
     metaTitle: "Cost Basis for DRIP Shares: How to Track Reinvested Dividends",
     metaDescription:
@@ -115,6 +130,11 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "how-much-do-you-need-to-retire-on-dividends",
+    related: [
+      "how-much-to-invest-for-1000-a-month-in-dividends",
+      "how-much-dividend-income-is-tax-free",
+      "how-much-dividend-income-does-100000-generate",
+    ],
     title: "How Much Do You Need to Retire on Dividends?",
     metaTitle: "How Much Do You Need to Retire on Dividends?",
     metaDescription:
@@ -159,6 +179,11 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "yield-on-cost-vs-current-yield",
+    related: [
+      "how-many-shares-for-dividends-to-buy-one-free-share",
+      "how-much-dividend-income-does-100000-generate",
+      "cost-basis-for-drip-shares",
+    ],
     title: "Yield on Cost vs. Current Yield: Which Number Should You Trust?",
     metaTitle: "Yield on Cost vs. Current Yield: Which Number to Trust",
     metaDescription:
@@ -193,6 +218,11 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "how-much-dividend-income-does-100000-generate",
+    related: [
+      "how-much-to-invest-for-1000-a-month-in-dividends",
+      "yield-on-cost-vs-current-yield",
+      "how-much-do-you-need-to-retire-on-dividends",
+    ],
     title: "How Much Dividend Income Does $100,000 Generate?",
     metaTitle: "How Much Can You Make in Dividends With $100K? By Yield",
     metaDescription:
@@ -237,6 +267,11 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "how-much-to-invest-for-1000-a-month-in-dividends",
+    related: [
+      "how-much-dividend-income-does-100000-generate",
+      "how-much-do-you-need-to-retire-on-dividends",
+      "how-many-shares-for-dividends-to-buy-one-free-share",
+    ],
     title: "How Much Do You Need to Invest to Make $1,000 a Month in Dividends?",
     metaTitle: "How Much to Invest for $1,000 a Month in Dividends",
     metaDescription:

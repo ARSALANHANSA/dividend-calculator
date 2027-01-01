@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { Calculator, RotateCcw, ShieldCheck } from "lucide-react";
-import { compareDrip, dividendPerShareToYield, yieldToDividendPerShare } from "@/lib/dividend";
+import { compareDrip, dividendPerShareToYield, isMeaningful, yieldToDividendPerShare } from "@/lib/dividend";
 import {
   DEFAULT_FORM_VALUES,
   parseNumber,
@@ -17,11 +17,19 @@ import YearTable from "./YearTable";
 
 type Result = { comparison: ReturnType<typeof compareDrip>; reinvest: boolean; warnings: string[] };
 
-function calculate(values: CalculatorFormValues) {
+function calculate(values: CalculatorFormValues): { result: Result; errors?: undefined } | { result?: undefined; errors: Partial<Record<FieldName, string>> } {
   const validation = validateForm(values);
   if (!validation.ok) return { errors: validation.errors };
+  const comparison = compareDrip(validation.inputs);
+  if (!isMeaningful(comparison.withDrip) || !isMeaningful(comparison.withoutDrip)) {
+    return {
+      errors: {
+        years: "These growth rates over this many years give a result too large to be meaningful. Try a shorter period, or growth rates that are closer together.",
+      },
+    };
+  }
   const result: Result = {
-    comparison: compareDrip(validation.inputs),
+    comparison,
     reinvest: validation.inputs.reinvestDividends,
     warnings: validation.warnings,
   };

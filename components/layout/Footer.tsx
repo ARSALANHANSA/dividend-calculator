@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/site-config";
 import { guides } from "@/data/guides";
 import CookieSettingsButton from "@/components/cookies/CookieSettingsButton";
 import Logo from "@/components/Logo";
+import CopyrightYear from "./CopyrightYear";
 
 export default function Footer() {
   return (
@@ -62,7 +63,7 @@ export default function Footer() {
             For educational purposes only. Not investment, financial, or tax advice. Projections are hypothetical and
             not guaranteed. <Link href="/disclaimer" className="underline underline-offset-2 hover:text-ink">Read the disclaimer</Link>.
           </p>
-          <p className="shrink-0">© {new Date().getFullYear()} {siteConfig.name}</p>
+          <p className="shrink-0">© <CopyrightYear buildYear={new Date().getFullYear()} /> {siteConfig.name}</p>
         </div>
       </div>
     </footer>

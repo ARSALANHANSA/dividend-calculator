@@ -5,7 +5,8 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import { guides } from "@/data/guides";
 import { homeFaqs } from "@/data/faqs";
-import { buildMetadata, publisherJsonLd } from "@/lib/seo";
+import { formatPostDate } from "@/data/posts";
+import { authorJsonLd, buildMetadata, publisherJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata = buildMetadata({
@@ -28,8 +29,16 @@ const appJsonLd = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
     "Browser-based calculator that projects dividend income, dividend reinvestment (DRIP), dividend growth, contributions, and taxes over time.",
+  dateModified: siteConfig.pageUpdated["/"],
+  author: authorJsonLd,
   publisher: publisherJsonLd,
 };
+
+const sources = [
+  ["Investor.gov (SEC): Dividend", "https://www.investor.gov/introduction-investing/investing-basics/glossary/dividend"],
+  ["Investor.gov (SEC): Compound Interest Calculator", "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"],
+  ["IRS Publication 550, Investment Income and Expenses", "https://www.irs.gov/publications/p550"],
+] as const;
 
 const inputGuide = [
   ["Initial investment or shares", "The current value of your position, or the number of shares you own. Your brokerage statement shows both."],
@@ -68,6 +77,11 @@ export default function HomePage() {
 
       <section className="container-page py-8" aria-label="Calculator">
         <DividendCalculator />
+        <p className="mt-6 text-sm text-muted">
+          By <Link href={siteConfig.author.path} className="link">{siteConfig.author.name}</Link>, content creator and
+          builder of free online tools · Last updated{" "}
+          <time dateTime={siteConfig.pageUpdated["/"]}>{formatPostDate(siteConfig.pageUpdated["/"])}</time>
+        </p>
       </section>
 
       <div className="container-page">
@@ -174,6 +188,48 @@ export default function HomePage() {
             </li>
           </ul>
 
+          <h2>Using the calculator in the UK, Canada or Australia</h2>
+          <p>
+            The math is the same in any currency. Enter every amount in one currency, such as pounds, and read the results
+            in that currency too, even though they show a $ sign. The tax rate field takes whatever rate applies to you, but
+            dividend tax works differently in each country:
+          </p>
+          <ul>
+            <li>
+              <strong>UK:</strong> there is a yearly dividend allowance, and dividends above it are taxed at their own
+              rates. See{" "}
+              <a href="https://www.gov.uk/tax-on-dividends" rel="noopener" target="_blank">GOV.UK: Tax on dividends</a>.
+            </li>
+            <li>
+              <strong>Canada:</strong> dividends from taxable Canadian corporations can qualify for a dividend tax credit.
+              See{" "}
+              <a
+                href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40425-federal-dividend-tax-credit.html"
+                rel="noopener"
+                target="_blank"
+              >
+                Canada.ca: Federal dividend tax credit
+              </a>
+              .
+            </li>
+            <li>
+              <strong>Australia:</strong> franked dividends can come with franking credits for tax the company has already
+              paid. See{" "}
+              <a
+                href="https://www.ato.gov.au/forms-and-instructions/individual-tax-return-2026-instructions/income-questions-1-12-individual-tax-return-2026/11-dividends-2026"
+                rel="noopener"
+                target="_blank"
+              >
+                ATO: Dividends
+              </a>
+              .
+            </li>
+          </ul>
+          <p>
+            The calculator doesn&apos;t work out allowances or credits. Estimate your overall rate on dividends first, then
+            enter it. Our tax guide covers US rules only.
+          </p>
+
           <h2>Limitations of dividend projections</h2>
           <p>
             Every projection here assumes constant rates: the same dividend growth, price growth, and tax rate every year.
@@ -187,6 +243,15 @@ export default function HomePage() {
             will actually happen. It does not provide investment, financial, or tax advice. See the full{" "}
             <Link href="/disclaimer">disclaimer</Link>.
           </p>
+
+          <h2>Sources</h2>
+          <ul>
+            {sources.map(([label, url]) => (
+              <li key={url}>
+                <a href={url} rel="noopener" target="_blank">{label}</a>
+              </li>
+            ))}
+          </ul>
 
           <h2>Frequently asked questions</h2>
         </article>

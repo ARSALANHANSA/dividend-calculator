@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import PageHeader from "./PageHeader";
-import { siteConfig } from "@/lib/site-config";
+import { formatPostDate } from "@/data/posts";
+import { siteConfig, type DatedPath } from "@/lib/site-config";
 
 /** Shared shell for About, legal, and policy pages. */
 export default function ContentPage({
@@ -11,17 +12,12 @@ export default function ContentPage({
   children,
 }: {
   title: string;
-  path: string;
+  path: DatedPath;
   intro?: ReactNode;
   showUpdated?: boolean;
   children: ReactNode;
 }) {
-  const updated = new Date(`${siteConfig.lastReviewed}T00:00:00Z`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+  const updated = siteConfig.pageUpdated[path];
   return (
     <>
       <PageHeader
@@ -31,7 +27,7 @@ export default function ContentPage({
           { name: "Home", path: "/" },
           { name: title, path },
         ]}
-        meta={showUpdated ? <>Last updated {updated}</> : undefined}
+        meta={showUpdated ? <>Last updated <time dateTime={updated}>{formatPostDate(updated)}</time></> : undefined}
       />
       <div className="container-page py-10">
         <article className="prose-content">{children}</article>

@@ -67,9 +67,9 @@ const RULES: Record<FieldName, Rule> = {
   taxRate: { label: "Dividend tax rate", min: 0, max: 100 },
 };
 
-/** Accepts "10,000", "$10000" and "4%" style input. Returns NaN for junk. */
+/** Accepts "10,000", "$10000", "£50", "C$50" and "4%" style input. Returns NaN for junk. */
 export function parseNumber(raw: string): number {
-  const cleaned = raw.trim().replace(/[$,%\s]/g, "");
+  const cleaned = raw.trim().replace(/^(?:US|CA|C|AU|A)(?=\$)/i, "").replace(/[$£€,%\s]/g, "");
   if (cleaned === "") return NaN;
   if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(cleaned)) return NaN;
   return Number(cleaned);
@@ -78,7 +78,7 @@ export function parseNumber(raw: string): number {
 function checkField(name: FieldName, raw: string): { value: number; error?: string } {
   const rule = RULES[name];
   if (raw.trim() === "") {
-    return rule.required ? { value: NaN, error: `Enter a ${rule.label.toLowerCase()}.` } : { value: 0 };
+    return rule.required ? { value: NaN, error: `Enter ${/^[aeiou]/i.test(rule.label) ? "an" : "a"} ${rule.label.toLowerCase()}.` } : { value: 0 };
   }
   const value = parseNumber(raw);
   if (Number.isNaN(value)) return { value, error: `${rule.label} must be a number.` };
@@ -148,6 +148,15 @@ export function validateForm(values: CalculatorFormValues): ValidationResult {
   }
   if (priceGrowthRate > 15) {
     warnings.push("Share price growth above 15% a year compounds quickly. Consider testing a more conservative rate.");
+  }
+  // Dividends and price growing at very different rates push the yield to levels no real
+  // investment pays, and reinvesting at that yield then inflates every result.
+  const finalYield =
+    (yieldPercent * (1 + dividendGrowthRate / 100) ** (years - 1)) / (1 + priceGrowthRate / 100) ** years;
+  if (finalYield > 20 && finalYield > yieldPercent * 2) {
+    warnings.push(
+      `With these growth rates, the yield on the projected share price reaches ${finalYield > 1000 ? "over 1,000" : finalYield.toFixed(0)}% by year ${years}, so these results are not realistic. Try a shorter period, or dividend and share price growth rates that are closer together.`,
+    );
   }
 
   return {

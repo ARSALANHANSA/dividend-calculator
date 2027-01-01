@@ -85,7 +85,9 @@ export default function RetireOnDividends() {
       />
       <p>
         Many retirees with moderate taxable income pay 0% on qualified dividends, which is one reason dividend income
-        can be tax-efficient in retirement. Dividends held inside a traditional IRA or 401(k) are not taxed when paid,
+        can be tax-efficient in retirement. See{" "}
+        <Link href="/blog/how-much-dividend-income-is-tax-free">how much dividend income is tax-free</Link> for the limits,
+        including the extra deductions after age 65. Dividends held inside a traditional IRA or 401(k) are not taxed when paid,
         but withdrawals are taxed as ordinary income, and required minimum distributions generally begin at age 73
         under current rules. Qualified withdrawals from a Roth IRA are tax-free. The{" "}
         <Link href="/dividend-guides/dividend-taxes">dividend taxes guide</Link> explains qualified dividends, the

@@ -38,7 +38,7 @@ export default function FaqPage() {
         <div className="max-w-prose">
           <FaqList faqs={siteFaqs} headingLevel={2} />
           <p className="mt-8 text-sm leading-relaxed text-muted">
-            For concepts like yield, DRIP, and taxes, see the <Link href="/dividend-guides" className="link">dividend guides</Link>.
+            Ready to try it? <Link href="/" className="link">Open the dividend calculator</Link>. For concepts like yield, DRIP, and taxes, see the <Link href="/dividend-guides" className="link">dividend guides</Link>.
             Still have a question? <Link href="/contact" className="link">Contact us</Link>.
           </p>
         </div>

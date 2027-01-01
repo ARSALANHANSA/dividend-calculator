@@ -40,7 +40,8 @@ export default function BlogIndexPage() {
           ))}
         </ul>
         <p className="mt-10 text-sm text-muted">
-          New to dividends? Start with the <Link href="/dividend-guides" className="link">dividend guides</Link>.
+          New to dividends? Start with the <Link href="/dividend-guides" className="link">dividend guides</Link>, or
+          test your own numbers in the <Link href="/" className="link">dividend calculator</Link>.
         </p>
       </div>
     </>

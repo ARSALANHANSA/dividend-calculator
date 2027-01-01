@@ -39,6 +39,7 @@ const FUND_EXAMPLES_NOTE =
 export const guides: Guide[] = [
   {
     slug: "dividend-yield",
+    published: "2026-11-01",
     shortTitle: "Dividend Yield",
     title: "Dividend Yield: What It Means and How to Calculate It",
     metaTitle: "Dividend Yield Calculator: Formula and Worked Examples",
@@ -154,6 +155,8 @@ export const guides: Guide[] = [
   },
   {
     slug: "dividend-reinvestment-drip",
+    published: "2026-11-01",
+    updated: "2027-01-01",
     shortTitle: "Dividend Reinvestment (DRIP)",
     title: "Dividend Reinvestment (DRIP): How Reinvesting Dividends Compounds",
     metaTitle: "How Dividend Reinvestment (DRIP) Works: Formula, Price, Tax",
@@ -205,6 +208,7 @@ export const guides: Guide[] = [
         heading: "Modeling DRIP in the calculator",
         paragraphs: [
           "With DRIP switched on, the Dividend Calculator takes each payment, subtracts any tax rate you entered, and buys shares at that month's projected price. With DRIP off, payments are tracked as cash that earns nothing. The results panel shows both scenarios side by side using the same inputs.",
+          "A useful first goal is a holding large enough that every payment buys a whole share. See [how many shares you need for dividends to buy one free share](/blog/how-many-shares-for-dividends-to-buy-one-free-share).",
         ],
       },
     ],
@@ -262,6 +266,8 @@ export const guides: Guide[] = [
   },
   {
     slug: "dividend-growth",
+    published: "2026-11-01",
+    updated: "2027-01-01",
     shortTitle: "Dividend Growth Rate",
     title: "Dividend Growth Rate: How Rising Dividends Change Future Income",
     metaTitle: "Dividend Growth Rate Calculator: Formula and Examples",
@@ -277,7 +283,7 @@ export const guides: Guide[] = [
         label: "Compound annual growth rate (CAGR)",
         expression: "CAGR = (Ending dividend ÷ Starting dividend)^(1 ÷ Years) − 1",
       },
-      { label: "Projected dividend", expression: "Dividend in year n = Current dividend × (1 + Growth rate)^n" },
+      { label: "Projected dividend", expression: "Dividend after n years = Current dividend × (1 + Growth rate)^n", note: "The current dividend is year 1 in the calculator, so year n has had n − 1 increases." },
     ],
     sections: [
       {
@@ -373,6 +379,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "payout-frequency",
+    published: "2026-11-01",
     shortTitle: "Payout Frequency",
     title: "Dividend Payout Frequency: Monthly, Quarterly, and Annual Dividends",
     metaTitle: "How Often Are Dividends Paid? Monthly, Quarterly or Yearly",
@@ -457,6 +464,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "dividend-taxes",
+    published: "2026-11-01",
     shortTitle: "Dividend Taxes",
     title: "How Dividends Are Taxed in the US: 2026 and 2027 Tax Rates",
     metaTitle: "Dividend Tax Rates 2026 and 2027: Brackets and Calculator",
@@ -668,6 +676,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "payout-ratio",
+    published: "2026-11-01",
     shortTitle: "Payout Ratio",
     title: "Dividend Payout Ratio: Formula, Meaning, and How to Calculate It",
     metaTitle: "Dividend Payout Ratio: Formula, Calculator and Examples",
@@ -802,6 +811,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "ex-dividend-date",
+    published: "2026-11-01",
     shortTitle: "Ex-Dividend Date",
     title: "Ex-Dividend Date: What It Is and When You Must Buy",
     metaTitle: "What Is the Ex-Dividend Date? When You Must Buy to Get Paid",
@@ -926,6 +936,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "jepq-dividend",
+    published: "2026-11-08",
     shortTitle: "JEPQ Dividend Calculator",
     title: "JEPQ Dividend Calculator",
     metaTitle: "JEPQ Dividend Calculator: Monthly Income and DRIP Estimates",
@@ -1064,6 +1075,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "vym-dividend",
+    published: "2026-11-08",
     shortTitle: "VYM Dividend Calculator",
     title: "VYM Dividend Calculator",
     metaTitle: "VYM Dividend Calculator: Quarterly Income and DRIP Growth",

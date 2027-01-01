@@ -11,6 +11,8 @@ const config: Config = {
         surface: "#101B2F",
         raised: "#16233B",
         line: "#22324D",
+        // Form field borders: at least 3:1 against the field and the card behind it.
+        field: "#64789C",
         muted: "#93A3BB",
         ink: "#E7EEF8",
         accent: {

@@ -75,6 +75,11 @@ export const siteFaqs: Faq[] = [
       "Yes, as long as you enter the fund's distribution per share or yield and a share price. This works for ETFs such as JEPQ (monthly) and VYM (quarterly). Fund distributions can include capital gains and return of capital, and they often vary more than company dividends, so test several scenarios.",
   },
   {
+    question: "Can I use the calculator outside the United States?",
+    answer:
+      "Yes. The math works in any currency, as long as you enter every amount in the same one. Results show a $ sign, but you can read them as pounds, Canadian dollars or Australian dollars. The tax guide covers US rules only, so enter the dividend tax rate that applies in your country.",
+  },
+  {
     question: "Who writes the guides?",
     answer:
       "The guides are published and maintained by Arsalan Hansa, who runs this site. They are reviewed against official sources such as SEC Investor.gov and IRS publications, which are linked at the bottom of each guide. See the About page for details.",

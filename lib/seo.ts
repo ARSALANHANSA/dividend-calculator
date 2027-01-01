@@ -17,6 +17,9 @@ type PageMetaOptions = {
   absoluteTitle?: boolean;
   type?: "website" | "article";
   noIndex?: boolean;
+  /** ISO dates, for articles. */
+  published?: string;
+  modified?: string;
 };
 
 export function buildMetadata({
@@ -26,6 +29,8 @@ export function buildMetadata({
   absoluteTitle,
   type = "website",
   noIndex,
+  published,
+  modified,
 }: PageMetaOptions): Metadata {
   const url = absoluteUrl(path);
   const socialTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
@@ -40,7 +45,7 @@ export function buildMetadata({
       url,
       siteName: siteConfig.name,
       locale: siteConfig.locale,
-      type,
+      ...(type === "article" ? { type, publishedTime: published, modifiedTime: modified } : { type }),
       // Page-level openGraph replaces the inherited one, so restate the image.
       images: [ogImage],
     },
@@ -52,6 +57,9 @@ export function buildMetadata({
     },
   };
 }
+
+/** Image for Article structured data. */
+export const articleImage = absoluteUrl(ogImage.url);
 
 export type Crumb = { name: string; path: string };
 

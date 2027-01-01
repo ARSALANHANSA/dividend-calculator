@@ -3,7 +3,7 @@ import { formatCurrency, formatCurrencyCents, formatPercent, formatShares } from
 
 export default function YearTable({ rows, showTax, showCash }: { rows: YearRow[]; showTax: boolean; showCash: boolean }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-line bg-surface" tabIndex={0} aria-labelledby="year-table-caption">
+    <div className="overflow-x-auto rounded-xl border border-line bg-surface" tabIndex={0} role="region" aria-labelledby="year-table-caption">
       <table className="w-full min-w-[720px] text-right text-sm tabular-nums">
         <caption id="year-table-caption" className="px-4 py-3 text-left text-sm text-muted">
           Year-by-year projection. Values are end-of-year estimates, rounded for display.
@@ -14,7 +14,7 @@ export default function YearTable({ rows, showTax, showCash }: { rows: YearRow[]
             <th scope="col" className="px-4 py-2.5 font-medium">Dividend / share</th>
             <th scope="col" className="px-4 py-2.5 font-medium">Share price</th>
             <th scope="col" className="px-4 py-2.5 font-medium">Shares</th>
-            <th scope="col" className="px-4 py-2.5 font-medium">Dividends</th>
+            <th scope="col" className="px-4 py-2.5 font-medium">{showTax ? "Dividends before tax" : "Dividends"}</th>
             {showTax && <th scope="col" className="px-4 py-2.5 font-medium">Tax</th>}
             <th scope="col" className="px-4 py-2.5 font-medium">Contributions</th>
             {showCash && <th scope="col" className="px-4 py-2.5 font-medium">Cash dividends</th>}

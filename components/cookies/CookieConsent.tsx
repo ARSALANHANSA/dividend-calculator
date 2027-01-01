@@ -63,10 +63,10 @@ export default function CookieConsent() {
           aria-label="Cookie consent"
           className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface shadow-[0_-8px_24px_rgba(0,0,0,0.35)]"
         >
-          <div className="container-page flex flex-col gap-4 py-4 lg:flex-row lg:items-center lg:justify-between">
-            <p className="max-w-3xl text-sm leading-relaxed text-ink/85">
+          <div className="container-page flex flex-col gap-3 py-3 sm:gap-4 sm:py-4 lg:flex-row lg:items-center lg:justify-between">
+            <p className="max-w-3xl text-xs leading-relaxed text-ink/85 sm:text-sm">
               We use your browser&apos;s local storage only to remember this choice. We do not currently use analytics
-              or advertising cookies. Calculator inputs never leave your device. See our{" "}
+              or advertising cookies. <span className="hidden sm:inline">Calculator inputs never leave your device. </span>See our{" "}
               <Link href="/privacy-policy" className="link">
                 Privacy Policy
               </Link>{" "}
@@ -76,7 +76,7 @@ export default function CookieConsent() {
               </Link>
               .
             </p>
-            <div className="flex shrink-0 flex-wrap gap-2">
+            <div className="flex shrink-0 flex-wrap gap-2 [&>button]:px-2.5 [&>button]:text-xs sm:[&>button]:px-4 sm:[&>button]:text-sm">
               <button type="button" className="btn-secondary" onClick={openSettings}>
                 Cookie Settings
               </button>

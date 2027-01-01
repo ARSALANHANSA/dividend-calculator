@@ -9,7 +9,12 @@ export default function DataTable({
   rows: (string | number)[][];
 }) {
   return (
-    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-line bg-surface">
+    <div
+      className="not-prose my-6 overflow-x-auto rounded-xl border border-line bg-surface"
+      tabIndex={0}
+      role="region"
+      aria-label={caption}
+    >
       <table className="w-full min-w-[28rem] border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-paper">

@@ -37,8 +37,8 @@ variables are needed. The canonical domain lives in `lib/site-config.ts`, not in
 2. **Legal review**: have the Privacy Policy, Terms, and Disclaimer reviewed for your jurisdiction, including
    the governing law and liability sections. Confirm your hosting provider's logging practices, which the
    Privacy Policy mentions.
-3. **Content review dates**: in `lib/site-config.ts`, update `guidesReviewed` whenever guides or the homepage
-   are revised, and `lastReviewed` for the other pages. They
+3. **Content review dates**: in `lib/site-config.ts`, update `guidesReviewed` after reviewing all guides, and
+   `pageUpdated` when another page changes. For a single guide, set `updated` in `data/guides.ts`. They
    feed the "Last reviewed" dates, the sitemap, and the Article structured data.
 4. **Domain redirect**: at your host, 301/308-redirect `www.dividend-calculator.pro` to `dividend-calculator.pro`
    (the canonical domain set in `lib/site-config.ts`).

@@ -24,8 +24,9 @@ export default function AboutPage() {
         calculator, we publish plain-English guides to the concepts behind each input.
       </p>
       <p>
-        The site is aimed at adult investors in the United States, especially beginners who want to understand the math
-        before making their own decisions or talking to a professional.
+        The site is for adult investors, especially beginners who want to understand the math before making their own
+        decisions or talking to a professional. The calculator works with any currency, including for investors in the UK,
+        Canada and Australia. The tax guide and tax examples cover US rules.
       </p>
 
       <h2 id="author">Who runs this site</h2>

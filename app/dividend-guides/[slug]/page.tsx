@@ -9,7 +9,8 @@ import InlineText from "@/components/InlineText";
 import JsonLd from "@/components/JsonLd";
 import PageHeader from "@/components/PageHeader";
 import { getGuide, guides } from "@/data/guides";
-import { authorJsonLd, buildMetadata, publisherJsonLd } from "@/lib/seo";
+import { formatPostDate } from "@/data/posts";
+import { articleImage, authorJsonLd, buildMetadata, publisherJsonLd } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
 type Props = { params: { slug: string } };
@@ -28,6 +29,8 @@ export function generateMetadata({ params }: Props) {
     description: guide.metaDescription,
     path: `/dividend-guides/${guide.slug}`,
     type: "article",
+    published: guide.published,
+    modified: guide.updated ?? siteConfig.guidesReviewed,
     absoluteTitle: true,
   });
 }
@@ -38,12 +41,7 @@ export default function GuidePage({ params }: Props) {
 
   const path = `/dividend-guides/${guide.slug}`;
   const related = guide.related.map(getGuide).filter((g) => g !== undefined);
-  const reviewed = new Date(`${siteConfig.guidesReviewed}T00:00:00Z`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+  const reviewed = guide.updated ?? siteConfig.guidesReviewed;
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -52,7 +50,9 @@ export default function GuidePage({ params }: Props) {
     description: guide.metaDescription,
     url: absoluteUrl(path),
     mainEntityOfPage: absoluteUrl(path),
-    dateModified: siteConfig.guidesReviewed,
+    image: articleImage,
+    datePublished: guide.published,
+    dateModified: reviewed,
     inLanguage: "en-US",
     author: authorJsonLd,
     publisher: publisherJsonLd,
@@ -87,8 +87,9 @@ export default function GuidePage({ params }: Props) {
         ]}
         meta={
           <>
-            By <Link href={siteConfig.author.path} className="link">{siteConfig.author.name}</Link> · Last reviewed {reviewed} ·
-            General education, not financial or tax advice
+            By <Link href={siteConfig.author.path} className="link">{siteConfig.author.name}</Link> · Published{" "}
+            <time dateTime={guide.published}>{formatPostDate(guide.published)}</time> · Last reviewed{" "}
+            <time dateTime={reviewed}>{formatPostDate(reviewed)}</time> · General education, not financial or tax advice
           </>
         }
       />

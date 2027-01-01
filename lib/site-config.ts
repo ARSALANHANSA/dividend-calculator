@@ -21,9 +21,18 @@ export const siteConfig = {
   contactEmail: "arsalooa@gmail.com" as string | null,
   // Google Search Console ownership token (public by design).
   googleSiteVerification: "28hWSdkSRnHyaAx7EjMfjosdquDuMwRrVFOUm4ckweg",
-  // Date the content was last reviewed. Update when guides are revised.
-  lastReviewed: "2026-12-21",
-  // Date the dividend guides and homepage were last revised (legal pages use lastReviewed).
+  // Date each page's content last changed. Shown on the page and used in the sitemap.
+  pageUpdated: {
+    "/": "2027-01-01",
+    "/faq": "2027-01-01",
+    "/about": "2027-01-01",
+    "/contact": "2026-11-04",
+    "/privacy-policy": "2026-11-04",
+    "/cookie-policy": "2026-11-01",
+    "/terms-and-conditions": "2026-11-04",
+    "/disclaimer": "2026-11-01",
+  },
+  // Date the dividend guides were last reviewed. A guide revised later sets its own `updated`.
   guidesReviewed: "2026-12-28",
   mainNav: [
     { href: "/", label: "Calculator" },
@@ -41,6 +50,8 @@ export const siteConfig = {
     { href: "/disclaimer", label: "Disclaimer" },
   ] satisfies NavLink[],
 };
+
+export type DatedPath = keyof typeof siteConfig.pageUpdated;
 
 export function absoluteUrl(path = "/"): string {
   return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;

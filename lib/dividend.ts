@@ -193,6 +193,11 @@ export function projectDividends(inputs: DividendInputs): Projection {
   };
 }
 
+/** False when extreme growth rates push the numbers past anything meaningful (or past what can be computed). */
+export function isMeaningful({ summary }: Projection): boolean {
+  return [summary.endingTotalValue, summary.finalAnnualNet, summary.endingShares].every((n) => Number.isFinite(n) && n < 1e15);
+}
+
 /** Runs the projection with DRIP on and off so the two can be compared. */
 export function compareDrip(inputs: DividendInputs): { withDrip: Projection; withoutDrip: Projection } {
   return {

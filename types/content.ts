@@ -9,6 +9,8 @@ export type Source = { label: string; url: string };
 
 export type BlogPost = {
   slug: string;
+  /** Slugs of posts to suggest at the end, most relevant first. */
+  related: string[];
   /** The page H1. */
   title: string;
   metaTitle: string;
@@ -41,6 +43,10 @@ export type WorkedExample = {
 
 export type Guide = {
   slug: string;
+  /** ISO date the guide first went live. */
+  published: string;
+  /** ISO date, when revised after siteConfig.guidesReviewed. */
+  updated?: string;
   /** Used in navigation and cards. */
   shortTitle: string;
   /** The page H1. */

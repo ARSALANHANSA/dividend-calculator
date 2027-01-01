@@ -15,7 +15,7 @@ import TaxFreeDividendIncome, { TaxFreeDividendIncomeBottomLine } from "@/compon
 import ThousandAMonthInDividends, { ThousandAMonthBottomLine } from "@/components/blog/posts/ThousandAMonthInDividends";
 import YieldOnCostVsCurrentYield, { YieldOnCostKeyTakeaways } from "@/components/blog/posts/YieldOnCostVsCurrentYield";
 import { formatPostDate, getPost, posts } from "@/data/posts";
-import { authorJsonLd, buildMetadata, publisherJsonLd } from "@/lib/seo";
+import { articleImage, authorJsonLd, buildMetadata, publisherJsonLd } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
 type Props = { params: { slug: string } };
@@ -66,6 +66,8 @@ export function generateMetadata({ params }: Props) {
     description: post.metaDescription,
     path: `/blog/${post.slug}`,
     type: "article",
+    published: post.published,
+    modified: post.updated,
     absoluteTitle: true,
   });
 }
@@ -77,7 +79,7 @@ export default function BlogPostPage({ params }: Props) {
   const { Body, After } = content;
 
   const path = `/blog/${post.slug}`;
-  const morePosts = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const morePosts = post.related.map(getPost).filter((p) => p !== undefined);
   const postJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -85,6 +87,7 @@ export default function BlogPostPage({ params }: Props) {
     description: post.metaDescription,
     url: absoluteUrl(path),
     mainEntityOfPage: absoluteUrl(path),
+    image: articleImage,
     datePublished: post.published,
     dateModified: post.updated,
     inLanguage: "en-US",

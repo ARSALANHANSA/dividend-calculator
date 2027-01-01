@@ -127,7 +127,7 @@ export default function HundredThousandDividendIncome() {
         </li>
         <li>
           <strong>Growth often beats yield over time.</strong> In the projection above, a 4% yield growing 5% a year
-          reaches a yield on cost above 20% by year 20. A flat 8% yield never does better than 8% on cost unless you
+          reaches a <Link href="/blog/yield-on-cost-vs-current-yield">yield on cost</Link> above 20% by year 20. A flat 8% yield never does better than 8% on cost unless you
           reinvest.
         </li>
         <li>

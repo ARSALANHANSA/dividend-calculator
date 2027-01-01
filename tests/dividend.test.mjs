@@ -1,7 +1,7 @@
 // Run with: npm test  (uses Node's built-in test runner and TypeScript type stripping, Node 22.18+)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compareDrip, dividendPerShareToYield, projectDividends, yieldToDividendPerShare } from "../lib/dividend.ts";
+import { compareDrip, dividendPerShareToYield, isMeaningful, projectDividends, yieldToDividendPerShare } from "../lib/dividend.ts";
 import { DEFAULT_FORM_VALUES, parseNumber, validateForm } from "../lib/validation.ts";
 import { dividendCagr, payoutRatio, qualifiedDividendTax, qualifiedRateRows } from "../lib/quick-calc.ts";
 
@@ -214,4 +214,33 @@ test("rate table rows come from the IRS limits", () => {
   assert.deepEqual(qualifiedRateRows(2026)[3], [
     "Married filing separately", "Up to $49,450", "$49,451 to $306,850", "Over $306,850",
   ]);
+});
+
+test("first-year income includes contributions and reinvested dividends", () => {
+  const { inputs } = validateForm(DEFAULT_FORM_VALUES);
+  const { rows, summary } = projectDividends(inputs);
+  close(summary.startingAnnualIncome, 350);
+  close(rows[0].grossDividends, 377.1346, 0.001);
+});
+
+test("growth rates that imply an unrealistic yield produce a warning", () => {
+  assert.equal(validateForm(DEFAULT_FORM_VALUES).warnings.length, 0);
+  const falling = validateForm({ ...DEFAULT_FORM_VALUES, priceGrowthRate: "-10", years: "30" });
+  assert.equal(falling.ok, true);
+  assert.equal(falling.warnings.length, 1);
+  assert.match(falling.warnings[0], /not realistic/);
+});
+
+test("results too large to compute are flagged as not meaningful", () => {
+  assert.equal(isMeaningful(projectDividends(validateForm(DEFAULT_FORM_VALUES).inputs)), true);
+  const { inputs } = validateForm({ ...DEFAULT_FORM_VALUES, priceGrowthRate: "-10", years: "100" });
+  assert.equal(isMeaningful(projectDividends(inputs)), false);
+});
+
+test("other currency symbols are accepted and error messages use the right article", () => {
+  for (const raw of ["£50", "€50", "C$50", "A$50", "US$50", "$50"]) assert.equal(parseNumber(raw), 50);
+  assert.ok(Number.isNaN(parseNumber("abc")));
+  const { errors } = validateForm({ ...DEFAULT_FORM_VALUES, initialInvestment: "", dividendYield: "" });
+  assert.equal(errors.initialInvestment, "Enter an initial investment.");
+  assert.equal(errors.dividendYield, "Enter a dividend yield.");
 });
