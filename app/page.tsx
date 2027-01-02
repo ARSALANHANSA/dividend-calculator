@@ -199,7 +199,7 @@ export default function HomePage() {
           <ul>
             <li>
               <strong>UK:</strong> there is a yearly dividend allowance, and dividends above it are taxed at their own
-              rates. See{" "}
+              rates. Read our <Link href="/blog/uk-dividend-tax">UK dividend tax guide</Link>, or see{" "}
               <a href="https://www.gov.uk/tax-on-dividends" rel="noopener" target="_blank">GOV.UK: Tax on dividends</a>.
             </li>
             <li>
@@ -229,7 +229,7 @@ export default function HomePage() {
           </ul>
           <p>
             The calculator doesn&apos;t work out allowances or credits. Estimate your overall rate on dividends first, then
-            enter it. Our tax guide covers US rules only.
+            enter it. Our <Link href="/dividend-guides/dividend-taxes">main tax guide</Link> covers US rules.
           </p>
 
           <h2>Limitations of dividend projections</h2>

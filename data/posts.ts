@@ -4,11 +4,55 @@ import type { BlogPost } from "@/types/content";
 // to its slug in app/blog/[slug]/page.tsx.
 export const posts: BlogPost[] = [
   {
+    slug: "uk-dividend-tax",
+    related: [
+      "how-much-do-you-need-to-retire-on-dividends",
+      "yield-on-cost-vs-current-yield",
+      "how-many-shares-for-dividends-to-buy-one-free-share",
+    ],
+    title: "UK Dividend Tax 2026/27: Rates, Allowance and Examples",
+    metaTitle: "UK Dividend Tax 2026/27: Rates, Allowance and Examples",
+    metaDescription:
+      "UK dividends over the £500 allowance are taxed at 10.75%, 35.75% or 39.35% in 2026/27. See worked examples, when to tell HMRC, and what changes in 2027.",
+    summary:
+      "The current UK dividend tax rates, how much you can receive tax-free, three worked examples, when to tell HMRC, and what changes in April 2027.",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    readingMinutes: 7,
+    faqs: [
+      {
+        question: "What is the dividend allowance for 2026/27?",
+        answer:
+          "It is £500, the same as in 2025/26, and it is set to stay at £500 in 2027/28. It applies to everyone, whatever their tax band.",
+      },
+      {
+        question: "Do I pay dividend tax if I reinvest my dividends?",
+        answer:
+          "Yes, if the shares or funds are held outside an ISA or pension. Reinvested dividends are taxed like dividends paid in cash, including those kept inside accumulation funds.",
+      },
+      {
+        question: "Do I pay National Insurance on dividends?",
+        answer: "No. National Insurance is charged on earnings from work, not on dividends from shares.",
+      },
+      {
+        question: "Do dividends count towards my tax band?",
+        answer:
+          "Yes. Dividends are added on top of your other income, including the part covered by the £500 allowance, so they can push some of your dividends into a higher band.",
+      },
+      {
+        question: "Do pensioners pay tax on dividends?",
+        answer:
+          "Yes, the same rules apply at any age. The State Pension and most private pension income use up the Personal Allowance first, which leaves less of it to cover dividends.",
+      },
+    ],
+  },
+  {
     slug: "how-much-dividend-income-is-tax-free",
     related: [
       "cost-basis-for-drip-shares",
       "how-much-do-you-need-to-retire-on-dividends",
       "how-much-dividend-income-does-100000-generate",
+      "uk-dividend-tax",
     ],
     title: "How Much Dividend Income Is Tax-Free in 2027?",
     metaTitle: "How Much Dividend Income Is Tax-Free in 2027?",

@@ -23,11 +23,11 @@ export const siteConfig = {
   googleSiteVerification: "28hWSdkSRnHyaAx7EjMfjosdquDuMwRrVFOUm4ckweg",
   // Date each page's content last changed. Shown on the page and used in the sitemap.
   pageUpdated: {
-    "/": "2027-01-01",
+    "/": "2027-01-02",
     "/dividend-yield-calculator": "2027-01-02",
     "/drip-calculator": "2027-01-02",
-    "/faq": "2027-01-01",
-    "/about": "2027-01-01",
+    "/faq": "2027-01-02",
+    "/about": "2027-01-02",
     "/contact": "2026-11-04",
     "/privacy-policy": "2026-11-04",
     "/cookie-policy": "2026-11-01",

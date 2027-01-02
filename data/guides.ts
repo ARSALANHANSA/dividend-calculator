@@ -468,6 +468,7 @@ export const guides: Guide[] = [
   {
     slug: "dividend-taxes",
     published: "2026-11-01",
+    updated: "2027-01-02",
     shortTitle: "Dividend Taxes",
     title: "How Dividends Are Taxed in the US: 2026 and 2027 Tax Rates",
     metaTitle: "Dividend Tax Rates 2026 and 2027: Brackets and Calculator",
@@ -599,7 +600,8 @@ export const guides: Guide[] = [
       {
         heading: "US dividend tax for foreign investors",
         paragraphs: [
-          "If you're a nonresident alien, US-source dividends that aren't connected with a US business are generally taxed at a flat 30%, or a lower rate if your country has a tax treaty with the US, according to IRS Publication 519. The 0%, 15% and 20% brackets above don't apply to that income. The tax is normally withheld before the dividend reaches you, and your own country may tax it as well."
+          "If you're a nonresident alien, US-source dividends that aren't connected with a US business are generally taxed at a flat 30%, or a lower rate if your country has a tax treaty with the US, according to IRS Publication 519. The 0%, 15% and 20% brackets above don't apply to that income. The tax is normally withheld before the dividend reaches you, and your own country may tax it as well.",
+          "If you live in the UK, see our guide to [UK dividend tax](/blog/uk-dividend-tax) for the rates and allowance that apply at home."
         ]
       },
       {

@@ -13,6 +13,7 @@ import RetireOnDividends, { RetireOnDividendsBottomLine } from "@/components/blo
 import SharesForOneFreeShare, { SharesForOneFreeShareBottomLine } from "@/components/blog/posts/SharesForOneFreeShare";
 import TaxFreeDividendIncome, { TaxFreeDividendIncomeBottomLine } from "@/components/blog/posts/TaxFreeDividendIncome";
 import ThousandAMonthInDividends, { ThousandAMonthBottomLine } from "@/components/blog/posts/ThousandAMonthInDividends";
+import UkDividendTax, { UkDividendTaxBottomLine } from "@/components/blog/posts/UkDividendTax";
 import YieldOnCostVsCurrentYield, { YieldOnCostKeyTakeaways } from "@/components/blog/posts/YieldOnCostVsCurrentYield";
 import { formatPostDate, getPost, posts } from "@/data/posts";
 import { articleImage, authorJsonLd, buildMetadata, publisherJsonLd } from "@/lib/seo";
@@ -22,6 +23,10 @@ type Props = { params: { slug: string } };
 
 // Body before the FAQs, and an optional closing section after them.
 const bodies: Record<string, { Body: ComponentType; After?: ComponentType }> = {
+  "uk-dividend-tax": {
+    Body: UkDividendTax,
+    After: UkDividendTaxBottomLine,
+  },
   "how-much-dividend-income-is-tax-free": {
     Body: TaxFreeDividendIncome,
     After: TaxFreeDividendIncomeBottomLine,

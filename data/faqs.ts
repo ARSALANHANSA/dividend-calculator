@@ -77,7 +77,7 @@ export const siteFaqs: Faq[] = [
   {
     question: "Can I use the calculator outside the United States?",
     answer:
-      "Yes. The math works in any currency, as long as you enter every amount in the same one. Results show a $ sign, but you can read them as pounds, Canadian dollars or Australian dollars. The tax guide covers US rules only, so enter the dividend tax rate that applies in your country.",
+      "Yes. The math works in any currency, as long as you enter every amount in the same one. Results show a $ sign, but you can read them as pounds, Canadian dollars or Australian dollars. The main tax guide covers US rules, and the blog has a UK dividend tax guide. Wherever you live, enter the dividend tax rate that applies to you.",
   },
   {
     question: "Who writes the guides?",

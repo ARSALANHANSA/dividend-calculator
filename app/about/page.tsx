@@ -26,7 +26,8 @@ export default function AboutPage() {
       <p>
         The site is for adult investors, especially beginners who want to understand the math before making their own
         decisions or talking to a professional. The calculator works with any currency, including for investors in the UK,
-        Canada and Australia. The tax guide and tax examples cover US rules.
+        Canada and Australia. The main tax guide and most tax examples
+        cover US rules, and a separate article covers <Link href="/blog/uk-dividend-tax">UK dividend tax</Link>.
       </p>
 
       <h2 id="author">Who runs this site</h2>
